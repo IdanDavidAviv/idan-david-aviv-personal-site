@@ -50,7 +50,11 @@ pnpm-debug.log*
 # cv-extractor
 cv-extractor/*
 
-# RuthHub Local Sanctuary (Station storage, focus & memory)
+# RuthHub Local Sanctuary & Privacy Wall
 .ruth/
 .ruth*
+.ruthignore
+.ruth/local.md
+.ruth/vault.enc
+vault.enc
 scratch/
