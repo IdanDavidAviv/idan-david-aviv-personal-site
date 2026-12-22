@@ -153,14 +153,14 @@ export default function Contact() {
             href="https://calendly.com/idandavidaviv"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 rounded-3xl border border-white/10 bg-[#050510]/80 backdrop-blur-md hover:bg-white/[0.03] hover:border-white/20 transition-all duration-500 overflow-hidden"
+            className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 p-6 sm:p-8 rounded-3xl border border-white/10 bg-[#050510]/80 backdrop-blur-md hover:bg-white/[0.03] hover:border-white/20 transition-all duration-500 overflow-hidden"
           >
-            <div className="flex items-center gap-6">
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-idan-david-aviv-cyan/10 to-idan-david-aviv-blue/10 border border-white/5">
-                <Calendar className="w-8 h-8 text-white/90" />
+            <div className="flex items-center gap-4 sm:gap-6">
+              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-idan-david-aviv-cyan/10 to-idan-david-aviv-blue/10 border border-white/5 shrink-0">
+                <Calendar className="w-7 h-7 sm:w-8 sm:h-8 text-white/90" />
               </div>
               <div className="text-start space-y-1">
-                <h3 className="text-2xl font-medium text-white/90 tracking-wide">
+                <h3 className="text-xl sm:text-2xl font-medium text-white/90 tracking-wide whitespace-nowrap">
                   {isHe ? 'שיחת היכרות' : 'Introduction Call'}
                 </h3>
                 <p className="text-white/50 text-sm font-light">

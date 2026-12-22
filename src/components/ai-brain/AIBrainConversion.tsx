@@ -11,7 +11,7 @@ export default function AIBrainConversion() {
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6 }}
         className="relative z-0 rounded-3xl border border-white/15 bg-gradient-to-b from-[#050510] to-[#080820] backdrop-blur-2xl p-8 sm:p-12 text-center overflow-hidden shadow-[0_0_60px_rgba(44,179,241,0.15)]"
       >

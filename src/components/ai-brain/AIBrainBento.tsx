@@ -85,7 +85,7 @@ export default function AIBrainBento() {
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ delay: 0.1 }}
           className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-4 space-y-1.5"
         >
@@ -98,7 +98,7 @@ export default function AIBrainBento() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ delay: 0.2 }}
           className="text-sm sm:text-base text-white/70 leading-relaxed font-light max-w-2xl mx-auto"
         >
@@ -131,7 +131,7 @@ export default function AIBrainBento() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.5 }}
             onClick={() => setIsBrainExpanded((prev) => !prev)}
             className={`w-full rounded-3xl border border-white/10 p-4 sm:p-6 lg:p-8 flex flex-col justify-start relative overflow-hidden cursor-pointer select-none transition-all duration-300 ${
@@ -227,7 +227,7 @@ export default function AIBrainBento() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.5, delay: 0.1 }}
             onClick={() => setIsPipelinesExpanded((prev) => !prev)}
             className={`w-full rounded-3xl border border-white/10 p-4 sm:p-6 lg:p-8 flex flex-col justify-start relative overflow-hidden cursor-pointer select-none transition-all duration-300 ${
@@ -349,7 +349,7 @@ export default function AIBrainBento() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.5, delay: 0.2 }}
             onClick={() => setIsGovernanceExpanded((prev) => !prev)}
             className={`w-full rounded-3xl border border-white/10 p-4 sm:p-6 lg:p-8 relative overflow-hidden cursor-pointer select-none transition-all duration-300 ${

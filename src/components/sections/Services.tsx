@@ -127,7 +127,7 @@ export default function Services() {
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{ delay: 0.1 }}
                     className={`text-4xl md:text-6xl font-bold text-white mb-6 ${isHe ? 'tracking-tight' : 'uppercase tracking-tighter'}`}
                 >
@@ -140,9 +140,9 @@ export default function Services() {
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{ delay: 0.2 }}
-                    className="max-w-2xl mx-auto text-idan-david-aviv-gold/60 text-lg md:text-xl font-light"
+                    className="max-w-2xl mx-auto text-idan-david-aviv-gold/80 text-lg md:text-xl font-light"
                 >
                     {isHe
                         ? 'מערכות AI ריבוניות, ארכיטקטורות סוכנים וייעוץ טכנולוגי אסטרטגי.'
@@ -166,7 +166,7 @@ function ServiceCard({ title, description, icon, accent, badge, link, linkText, 
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ delay: 0.1 + index * 0.1 }}
             className={`flex flex-col p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-3xl border transition-all duration-500 group relative overflow-hidden ${styles.cardBorder}`}
         >

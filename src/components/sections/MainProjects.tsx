@@ -66,7 +66,7 @@ export default function MainProjects() {
           shadow: "hover:shadow-[0_0_40px_-10px_rgba(168,85,247,0.3)]",
           text: "group-hover:text-idan-david-aviv-purple",
           glow: "bg-idan-david-aviv-purple/20",
-          badge: "text-idan-david-aviv-purple border-idan-david-aviv-purple/20 bg-idan-david-aviv-purple/5"
+          badge: "text-purple-300 border-idan-david-aviv-purple/35 bg-idan-david-aviv-purple/10"
         };
       default:
         return {
@@ -99,7 +99,7 @@ export default function MainProjects() {
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ delay: index * 0.1, duration: 0.8, ease: "easeOut" }}
             >
               <Link to={item.route} className="block h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-idan-david-aviv-blue rounded-[2rem] group">
@@ -153,7 +153,7 @@ export default function MainProjects() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 'some' }}
         className="flex justify-center pt-10"
       >
         <Link
