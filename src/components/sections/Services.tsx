@@ -32,6 +32,8 @@ const SERVICES: ServiceItem[] = [
         title: "AI Architecture & Systems Integration",
         description: "Practical, secure integration of LLMs with your existing operational stack — Monday, Priority, CRM, APIs, and proprietary databases.",
         icon: <Layers className="w-6 h-6 text-idan-david-aviv-gold" />,
+        link: "/spirit-research-lab",
+        linkText: "See Live Platform Case Study",
     },
     {
         title: "Strategic AI Consulting",

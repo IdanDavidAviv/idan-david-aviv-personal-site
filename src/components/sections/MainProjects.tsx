@@ -12,7 +12,7 @@ export default function MainProjects() {
   const projects = [
     {
       section: "Spirit Research Lab",
-      text: "Mapping the intersection of biology, neuroscience, and Kabbalistic systems to decode human intuition.",
+      text: "Live custom platform case study — large-scale data, user auth, billing, backend services, and AI built end-to-end.",
       status: "Live",
       route: "/spirit-research-lab",
       image: "/assets/flask-only-no-bg.png",

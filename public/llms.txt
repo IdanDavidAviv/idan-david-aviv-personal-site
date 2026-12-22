@@ -18,7 +18,7 @@ Transforming humans from prompt-babysitters into sovereign directors supported b
 - **Business AI Brain (מוח AI לעסקים)**: A sovereign enterprise AI architecture connecting internal data (Drive, Monday, CRM, docs) directly to autonomous reasoning engines with deterministic grounding, zero hallucination, and human-in-the-loop governance. Full details at: /ai-brain.md
 - **Virgo Audio Extension**: An ambient voice sidecar for AI coding agents that surfaces thoughts, status, and decisions via natural Hebrew/English speech synthesis, transforming silent agent sessions into active dialogic pair-programming. Details: /virgo
 - **Virgo DNA**: A distributed temporal ledger and continuous governance framework for autonomous AI agent memory, ensuring zero context drift across sessions. Details: /virgo-dna
-- **Spirit Research Lab (SRL)**: A high-velocity experimental micro-SaaS lab exploring modern creator tooling and applied cognitive architectures. Details: /spirit-research-lab
+- **Spirit Research Lab (SRL)**: A live end-to-end custom platform case study demonstrating large-scale data storage, user auth & RLS permissions, billing, backend services, AI product integration, and modular upgrades. Details: /spirit-research-lab
 
 ## Full Knowledge Base
 For complete technical specifications, architectural layers, and curriculum details:
