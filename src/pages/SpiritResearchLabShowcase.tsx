@@ -172,14 +172,14 @@ export default function SpiritResearchLabShowcase() {
                                 Organizing Spiritual <span className="text-idan-david-aviv-gold">Knowledge</span>.
                             </h1>
                             <p className="text-base md:text-xl text-mystic-200 font-light leading-relaxed max-w-3xl mx-auto italic">
-                                A support system for astrological, numerological, and kabalistic
+                                A support system for astrological, numerological, and Kabbalistic
                                 <br className="hidden sm:inline" />
                                 {' '}data driven personal research.
                             </p>
                             <p className="text-base md:text-xl text-mystic-200 font-light leading-relaxed max-w-3xl mx-auto italic">
                                 Use your critical thinking and pattern recognition skills
                                 <br className="hidden sm:inline" />
-                                {' '}to find out for yourself
+                                {' '}to find out for yourself.
                             </p>
 
 
@@ -203,7 +203,7 @@ export default function SpiritResearchLabShowcase() {
                                 whileTap={{ scale: 0.98 }}
                                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
                                 className="bg-[#e08000] text-[#1e1b4b] px-10 py-4 md:px-12 md:py-5 rounded-[1.5rem] font-bold text-base md:text-lg shadow-[0_4px_20px_rgba(224,128,0,0.3)] flex items-center justify-center cursor-pointer select-none"
-                                aria-label="Experience the Calculator"
+                                aria-label="Go see Spirit Research Lab"
                             >
                                 Go see the lab
                             </motion.a>
@@ -243,11 +243,11 @@ export default function SpiritResearchLabShowcase() {
                                             <img src={agent.logo} alt={agent.name} className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500" />
                                         </div>
                                         {agent.link.startsWith('/') ? (
-                                            <Link to={agent.link} className="text-mystic-500 hover:text-mystic-300 transition-colors">
+                                            <Link to={agent.link} aria-label={`Explore ${agent.name}`} className="text-mystic-500 hover:text-mystic-300 transition-colors">
                                                 <ExternalLink className="w-5 h-5" />
                                             </Link>
                                         ) : (
-                                            <a href={agent.link} target="_blank" rel="noopener noreferrer" className="text-mystic-500 hover:text-mystic-300 transition-colors">
+                                            <a href={agent.link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${agent.name}`} className="text-mystic-500 hover:text-mystic-300 transition-colors">
                                                 <ExternalLink className="w-5 h-5" />
                                             </a>
                                         )}
@@ -296,7 +296,7 @@ export default function SpiritResearchLabShowcase() {
                                         <div className="w-16 h-16 rounded-2xl bg-white/[0.03] p-3 flex items-center justify-center border border-white/5 group-hover:bg-white/[0.06] transition-all">
                                             <img src={service.logo} alt={service.name} className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500" />
                                         </div>
-                                        <a href={service.link} target="_blank" rel="noopener noreferrer" className="text-mystic-500 hover:text-gold-400 transition-colors p-2">
+                                        <a href={service.link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${service.name}`} className="text-mystic-500 hover:text-gold-400 transition-colors p-2">
                                             <ExternalLink className="w-5 h-5" />
                                         </a>
                                     </div>

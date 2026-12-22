@@ -12,7 +12,7 @@ export default function Hero() {
     <Section
       id="hero"
       fullWidth
-      className="relative flex flex-col items-center justify-center min-h-0 md:min-h-[90vh] pt-28 md:pt-20 pb-0 md:pb-8 px-4 bg-transparent"
+      className="relative flex flex-col items-center justify-center min-h-0 md:min-h-[90vh] pt-24 md:pt-20 pb-0 md:pb-8 px-4 bg-transparent"
     >
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -39,7 +39,7 @@ export default function Hero() {
               className="text-6xl md:text-[8rem] font-bold tracking-[-0.05em] leading-[0.85] text-white"
             >
               {"Idan David-Aviv".split(' ').map((word, i) => (
-                <span key={i} className={i === 0 ? "text-white" : "text-idan-david-aviv-blue/50 block md:inline"}>
+                <span key={i} className={i === 0 ? "text-white" : "text-[#60a5fa] block md:inline"}>
                   {word}{' '}
                 </span>
               ))}
@@ -61,7 +61,7 @@ export default function Hero() {
             transition={{ delay: 1, duration: 1.5 }}
             className="max-w-3xl mx-auto space-y-8 md:space-y-16 text-center"
           >
-            <div className="text-lg md:text-xl text-white/70 font-light leading-relaxed tracking-tight space-y-1 md:space-y-2 max-w-sm md:max-w-none mx-auto text-balance">
+            <div className="text-lg md:text-xl text-white/70 font-light leading-relaxed tracking-tight space-y-3 md:space-y-2 max-w-sm md:max-w-none mx-auto text-balance">
               {[
                 "Architecting AI for Human Centered Interactions",
                 "Building sovereign and autonomous AI systems",

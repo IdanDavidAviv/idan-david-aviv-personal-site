@@ -18,6 +18,15 @@ function ScrollManager() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    const isHebrew = location.pathname.startsWith('/ai-brain');
+    document.documentElement.lang = isHebrew ? 'he' : 'en';
+    document.documentElement.dir = isHebrew ? 'rtl' : 'ltr';
+    if (location.pathname === '/') {
+      document.title = 'Idan David-Aviv — AI Architect & Multi-Agent Systems';
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
     // If we just digested a hash, don't trigger a scroll event (prevents bounce to top)
     if (location.state && (location.state as { noScroll?: boolean }).noScroll) return;
 
