@@ -26,8 +26,8 @@ export default function AIBrainConversion() {
         <p className="text-sm sm:text-base text-white/70 max-w-2xl mx-auto leading-relaxed font-light mb-10">
           {isEn ? (
             <>
-              In a short call we&apos;ll map your business at a high level and identify the first workflow where AI delivers immediate relief <br />
-              as the starting point for a business brain that expands to more workflows, creates real impact, and frees up time for strategy, planning, and growth.
+              In a short call we&apos;ll map your business and pick the first workflow where AI delivers immediate relief <br />
+              — starting a business brain that scales with you and frees up time for strategy and growth.
             </>
           ) : (
             <>

@@ -160,7 +160,7 @@ export default function AIBrainBento() {
                   </div>
                   <p className="text-xs sm:text-sm text-idan-david-aviv-cyan font-medium">
                     {isEn ? (
-                      <>A structured memory system holding your company DNA—and evolving with it</>
+                      <>Structured memory holding your company DNA — evolving with you</>
                     ) : (
                       <>
                         מערכת זיכרון מובנית שמרכזת את ה-DNA של העסק{' '}
@@ -375,7 +375,7 @@ export default function AIBrainBento() {
                 </div>
                 <p className="text-xs sm:text-sm text-purple-400 font-medium">
                   {isEn ? (
-                    <>An agent that analyzes data, proposes clear actions, and awaits approval</>
+                    <>Analyzes your data, proposes clear actions, and waits for your go-ahead</>
                   ) : (
                     <>
                       סוכן שמנתח את הנתונים, מציג סיכום והצעות לביצוע{' '}

@@ -33,7 +33,7 @@ export default function AIBrainStepper() {
     },
     {
       number: '02',
-      tag: isEn ? 'No Disruption' : 'ללא הפרעה',
+      tag: isEn ? 'Seamless' : 'ללא הפרעה',
       title: isEn ? 'Connect your systems' : 'מחברים את המערכות',
       icon: <Cpu className="w-4 h-4 sm:w-5 sm:h-5 text-idan-david-aviv-blue" />,
       description: isEn
