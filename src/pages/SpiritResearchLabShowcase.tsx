@@ -255,7 +255,7 @@ export default function SpiritResearchLabShowcase() {
                         </div>
 
                         {/* Switcher Tabs */}
-                        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto hide-scrollbar pb-1 px-1">
+                        <div className="flex flex-wrap items-center justify-center gap-2 pb-1 px-1">
                             {PRODUCT_SCREENS.map((screen) => {
                                 const isActive = screen.id === activeScreenId
                                 return (
@@ -300,7 +300,7 @@ export default function SpiritResearchLabShowcase() {
                             </div>
 
                             {/* Screenshot Canvas */}
-                            <div className="relative aspect-[16/10] w-full bg-[#090312] overflow-hidden">
+                            <div className="relative w-full bg-[#090312] overflow-hidden">
                                 <AnimatePresence mode="wait">
                                     <motion.img
                                         key={activeScreen.id}
@@ -310,7 +310,7 @@ export default function SpiritResearchLabShowcase() {
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0 }}
                                         transition={{ duration: 0.25 }}
-                                        className="w-full h-full object-contain bg-[#090312]"
+                                        className="w-full h-auto block"
                                     />
                                 </AnimatePresence>
                             </div>
