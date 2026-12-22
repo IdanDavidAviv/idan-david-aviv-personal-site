@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
-
     ChevronRight,
-    ExternalLink,
-    Dna
+    ExternalLink
 } from 'lucide-react'
 import Section from '@/components/ui/Section'
 
@@ -106,31 +104,9 @@ const ECOSYSTEM = {
             logo: 'https://svgl.app/library/github_dark.svg',
             link: 'https://github.com',
             description: 'Source of Truth management with high-integrity Git protocols and collaboration.'
-        },
-        {
-            name: 'Virgo DNA',
-            role: 'Performance Orchestrator',
-            logo: 'CUSTOM_DNA',
-            link: '/virgo-dna',
-            description: 'High-integrity fix loops and autonomous session management for self-healing quality gates.'
         }
     ]
 }
-
-const DNAOverlaidLogo = () => (
-    <div className="relative w-full h-full flex items-center justify-center">
-        {/* Antigravity Base Logo */}
-        <img
-            src="https://svgl.app/library/antigravity.svg"
-            alt=""
-            className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500 opacity-70 group-hover:opacity-100"
-        />
-        {/* DNA Overlay - Top-Left, Muted to Vibrant Reaction */}
-        <div className="absolute -top-2 group-hover:-top-1 left-0 group-hover:left-1 pointer-events-none transition-all duration-700 ease-in-out">
-            <Dna className="w-5 h-5 text-idan-david-aviv-slate group-hover:text-idan-david-aviv-gold opacity-30 group-hover:opacity-100 mix-blend-screen drop-shadow-[0_0_10px_rgba(251,191,36,0.3)] rotate-[0] group-hover:rotate-[20deg] scale-75 group-hover:scale-125 transition-all duration-700 ease-in-out" />
-        </div>
-    </div>
-);
 
 import { useEffect } from 'react'
 
@@ -160,13 +136,13 @@ export default function SpiritResearchLabShowcase() {
                 </div>
 
                 {/* 1. Celestial Hero Section */}
-                <Section id="showcase-hero" fullWidth className="relative min-h-[90vh] flex flex-col items-center justify-center py-20 px-6">
-                    <div className="relative z-10 text-center space-y-10 max-w-4xl">
+                <Section id="showcase-hero" fullWidth className="relative min-h-[calc(100vh-7rem)] flex flex-col items-center justify-center py-8 md:py-12 px-6">
+                    <div className="relative z-10 text-center space-y-6 md:space-y-7 max-w-4xl">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.1 }}
-                            className="flex flex-col items-center space-y-8"
+                            className="flex flex-col items-center space-y-4 md:space-y-6"
                         >
                             <motion.img
                                 initial={{ scale: 0.8, rotate: -10 }}
@@ -174,13 +150,13 @@ export default function SpiritResearchLabShowcase() {
                                 transition={{ duration: 1.5, type: "spring", bounce: 0.4 }}
                                 src="/assets/flask-only-no-bg.png"
                                 alt="Spirit Research Lab Flask"
-                                className="w-32 h-32 md:w-40 md:h-40 object-contain drop-shadow-[0_0_50px_rgba(255,215,0,0.5)] cursor-pointer hover:scale-110 transition-transform"
+                                className="w-24 h-24 md:w-32 md:h-32 object-contain drop-shadow-[0_0_50px_rgba(255,215,0,0.5)] cursor-pointer hover:scale-110 transition-transform"
                             />
-                            <div className="space-y-4">
+                            <div className="space-y-3">
                                 <img
                                     src="/assets/spirit-research-lab-fulltext-no-bg.png"
                                     alt="Spirit Research Lab"
-                                    className="h-16 md:h-24 lg:h-28 object-contain opacity-95 drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] mx-auto"
+                                    className="h-12 md:h-20 lg:h-24 object-contain opacity-95 drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] mx-auto"
                                 />
                                 <div className="h-1 w-24 bg-gold-500/40 mx-auto rounded-full blur-[1px]" />
                             </div>
@@ -190,20 +166,20 @@ export default function SpiritResearchLabShowcase() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.6, duration: 1 }}
-                            className="space-y-6"
+                            className="space-y-4"
                         >
-                            <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-white/90 font-rubik">
+                            <h1 className="text-2xl md:text-5xl font-bold tracking-tight text-white/90 font-rubik">
                                 Organizing Spiritual <span className="text-idan-david-aviv-gold">Knowledge</span>.
                             </h1>
-                            <p className="text-xl md:text-2xl text-mystic-200 font-light leading-relaxed max-w-3xl mx-auto italic">
+                            <p className="text-base md:text-xl text-mystic-200 font-light leading-relaxed max-w-3xl mx-auto italic">
                                 A support system for astrological, numerological, and kabalistic
-                                <br />
-                                data driven personal research.
+                                <br className="hidden sm:inline" />
+                                {' '}data driven personal research.
                             </p>
-                            <p className="text-xl md:text-2xl text-mystic-200 font-light leading-relaxed max-w-3xl mx-auto italic">
+                            <p className="text-base md:text-xl text-mystic-200 font-light leading-relaxed max-w-3xl mx-auto italic">
                                 Use your critical thinking and pattern recognition skills
-                                <br />
-                                to find out for yourself
+                                <br className="hidden sm:inline" />
+                                {' '}to find out for yourself
                             </p>
 
 
@@ -213,7 +189,7 @@ export default function SpiritResearchLabShowcase() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 1, duration: 0.8 }}
-                            className="flex flex-wrap justify-center gap-8 pt-10"
+                            className="flex flex-wrap justify-center gap-8 pt-2 md:pt-4"
                         >
                             <motion.a
                                 href="https://spirit-research-lab.com/"
@@ -226,7 +202,7 @@ export default function SpiritResearchLabShowcase() {
                                 }}
                                 whileTap={{ scale: 0.98 }}
                                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                                className="bg-[#e08000] text-[#1e1b4b] px-12 py-5 rounded-[1.5rem] font-bold text-lg shadow-[0_4px_20px_rgba(224,128,0,0.3)] flex items-center justify-center cursor-pointer select-none"
+                                className="bg-[#e08000] text-[#1e1b4b] px-10 py-4 md:px-12 md:py-5 rounded-[1.5rem] font-bold text-base md:text-lg shadow-[0_4px_20px_rgba(224,128,0,0.3)] flex items-center justify-center cursor-pointer select-none"
                                 aria-label="Experience the Calculator"
                             >
                                 Go see the lab
@@ -255,7 +231,7 @@ export default function SpiritResearchLabShowcase() {
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                             {ECOSYSTEM.agentic.map((agent) => (
                                 <motion.div
                                     key={agent.name}
@@ -264,11 +240,7 @@ export default function SpiritResearchLabShowcase() {
                                 >
                                     <div className="flex items-center justify-between mb-8">
                                         <div className="w-16 h-16 rounded-2xl bg-white/[0.03] p-3 flex items-center justify-center border border-white/5 group-hover:bg-white/[0.06] transition-all relative overflow-hidden">
-                                            {agent.logo === 'CUSTOM_DNA' ? (
-                                                <DNAOverlaidLogo />
-                                            ) : (
-                                                <img src={agent.logo} alt={agent.name} className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500" />
-                                            )}
+                                            <img src={agent.logo} alt={agent.name} className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500" />
                                         </div>
                                         {agent.link.startsWith('/') ? (
                                             <Link to={agent.link} className="text-mystic-500 hover:text-mystic-300 transition-colors">
@@ -411,7 +383,7 @@ export default function SpiritResearchLabShowcase() {
                                     Bridging the gap between <span className="text-gold-300 italic">Myth</span> and <span className="text-gold-300 italic">Method</span>.
                                 </h5>
                                 <p className="text-mystic-400 leading-relaxed font-light text-lg">
-                                    My approach is rooted in **Structural Immersion**. We don&apos;t just build interfaces; we architect environments. By fusing high-fidelity Glassmorphism with RTL-first Hebrew compliance and strictly governed Type systems, we create digital spaces that feel alive, stable, and deeply purposeful.
+                                    My approach is rooted in <strong className="font-semibold text-white/95">Structural Immersion</strong>. We don&apos;t just build interfaces; we architect environments. By fusing high-fidelity Glassmorphism with RTL-first Hebrew compliance and strictly governed Type systems, we create digital spaces that feel alive, stable, and deeply purposeful.
                                 </p>
                                 <div className="flex flex-wrap gap-4 pt-4">
                                     <div className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 text-[10px] text-mystic-500 uppercase tracking-widest font-bold">RTL-Safe Design</div>

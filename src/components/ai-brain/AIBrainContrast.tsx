@@ -149,10 +149,10 @@ export default function AIBrainContrast() {
                 - On Mobile (< lg): grid-cols-2 side-by-side (Before on right, After on left)
                 - On Desktop (lg): lg:grid-cols-1 vertical stack of 2 cubes in this column
               */}
-              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3.5 items-stretch h-full relative">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6 lg:gap-3.5 items-stretch h-full relative">
                 {/* 1. Before Cube (Negative) */}
                 <div
-                  className={`relative rounded-2xl p-3.5 sm:p-4 lg:p-5 transition-all duration-200 cursor-pointer select-none border min-h-[95px] sm:min-h-[110px] lg:min-h-[120px] h-full flex flex-col justify-center items-center text-center ${
+                  className={`relative rounded-2xl p-3.5 pe-6 sm:p-4 sm:pe-7 lg:p-5 transition-all duration-200 cursor-pointer select-none border min-h-[95px] sm:min-h-[110px] lg:min-h-[120px] h-full flex flex-col justify-center items-center text-center ${
                     isBeforeActive
                       ? 'bg-gradient-to-br from-rose-950/60 via-red-950/50 to-[#180507] border-rose-500/60 shadow-lg shadow-rose-950/50 z-20'
                       : 'bg-gradient-to-br from-rose-500/[0.12] via-red-950/30 to-transparent border-rose-500/30 hover:border-rose-500/50 hover:bg-rose-950/30 shadow-[inset_0_1px_1px_rgba(244,63,94,0.15)]'
@@ -180,7 +180,7 @@ export default function AIBrainContrast() {
 
                 {/* 2. After Cube (Positive) */}
                 <div
-                  className={`relative rounded-2xl p-3.5 sm:p-4 lg:p-5 transition-all duration-200 cursor-pointer select-none border min-h-[95px] sm:min-h-[110px] lg:min-h-[120px] h-full flex flex-col justify-center items-center text-center ${
+                  className={`relative rounded-2xl p-3.5 ps-6 sm:p-4 sm:ps-7 lg:p-5 transition-all duration-200 cursor-pointer select-none border min-h-[95px] sm:min-h-[110px] lg:min-h-[120px] h-full flex flex-col justify-center items-center text-center ${
                     isAfterActive
                       ? 'bg-cyan-950/40 border-idan-david-aviv-cyan/60 shadow-lg shadow-cyan-950/50 z-20'
                       : 'bg-gradient-to-br from-idan-david-aviv-cyan/[0.08] via-idan-david-aviv-blue/[0.05] to-transparent border-idan-david-aviv-cyan/25 hover:border-idan-david-aviv-cyan/40 hover:bg-cyan-950/20'

@@ -3,7 +3,7 @@
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, dev ]
     paths-ignore:
       - '.agent/**'
   pull_request:
@@ -240,3 +240,49 @@ jobs:
 
     - name: Deploy to Firebase
       run: firebase deploy --only hosting
+
+  # Preview deploy job - deploys dev branch to a persistent Firebase Hosting preview channel
+  deploy-preview:
+    needs: [quality, test-unit, test-component, build]
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/dev' && github.event_name == 'push'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Set npm global prefix
+      run: npm config set prefix '~/.npm-global'
+
+    - name: Cache Firebase Tools
+      id: firebase-tools-cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm-global
+        key: ${{ runner.os }}-firebase-tools-${{ hashFiles('package-lock.json') }}
+
+    - name: Install Firebase Tools
+      if: steps.firebase-tools-cache.outputs.cache-hit != 'true'
+      run: npm install -g firebase-tools
+
+    - name: Add Firebase Tools to PATH
+      run: echo "$HOME/.npm-global/bin" >> $GITHUB_PATH
+
+    - name: Download build artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: build-artifacts
+        path: dist/
+
+    - name: Authenticate to Google Cloud
+      uses: google-github-actions/auth@v2
+      with:
+        credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_IDAN_DAVID_AVIV }}'
+
+    - name: Deploy to Firebase Preview Channel (dev)
+      run: firebase hosting:channel:deploy dev --expires 30d
