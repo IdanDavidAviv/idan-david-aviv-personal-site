@@ -328,11 +328,17 @@ export default function SpiritResearchLabShowcase() {
                             <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white font-rubik leading-tight">
                                 {isHe ? (
                                     <>
-                                        דוגמה חיה למה ש<span className="text-idan-david-aviv-gold">פלטפורמה מותאמת אישית</span> יודעת לעשות.
+                                        <span className="block">דוגמה חיה לבניית</span>
+                                        <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-gold-300 to-idan-david-aviv-gold">
+                                            פלטפורמה מותאמת אישית.
+                                        </span>
                                     </>
                                 ) : (
                                     <>
-                                        Built to Prove What a <span className="text-idan-david-aviv-gold">Custom Platform</span> Can Do.
+                                        <span className="block">Built to Prove What a</span>
+                                        <span className="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-gold-300 to-idan-david-aviv-gold">
+                                            Custom Platform Can Do.
+                                        </span>
                                     </>
                                 )}
                             </h1>
