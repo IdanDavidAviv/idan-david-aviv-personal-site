@@ -23,7 +23,8 @@ Transforming humans from prompt-babysitters into sovereign directors supported b
 ## Full Knowledge Base
 For complete technical specifications, architectural layers, and curriculum details:
 - Full LLM Knowledge Base: /llms-full.txt
-- AI Brain Specification: /ai-brain.md
+- AI Brain Specification (Hebrew): /ai-brain.md
+- AI Brain Specification (English): /ai-brain-en.md
 - About & Experience: /about.md
 - Projects Overview: /projects.md
 

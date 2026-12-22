@@ -1,61 +1,126 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
+import { useAIBrainLang } from '@/contexts/AIBrainLangContext'
 
 export default function AIBrainContrast() {
+  const { isEn } = useAIBrainLang()
   const [activePopoverId, setActivePopoverId] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const contrastPairs = [
-    {
-      id: 'accuracy',
-      category: 'אמינות המידע',
-      before: {
-        id: 'accuracy-before',
-        title: 'ה-AI הכללי ממציא נתונים',
-        subtitle: 'ככל שמתארכת השיחה',
-        description: 'מודלים ציבוריים עונים תשובות כלליות ולעיתים מנחשים עובדות כי הם לא מחוברים למציאות של העסק שלכם. קשה להסתמך עליהם בתהליכי עבודה בלי לבדוק כל פרט בעצמכם.'
-      },
-      after: {
-        id: 'accuracy-after',
-        title: 'מסתמך על זיכרון ונתוני האמת',
-        subtitle: 'ומציע ניתוח של התוצאות שנשלפו',
-        description: 'אפיון מעמיק של ה-DNA העסקי ועיגון ישיר במערכות ובנהלי העבודה המאושרים שלכם. הסוכן פועל אך ורק מתוך מקורות המידע שהוגדרו, ומציג שקיפות מלאה לכל נתון.'
-      }
-    },
-    {
-      id: 'operations',
-      category: 'התפעול השוטף',
-      before: {
-        id: 'operations-before',
-        title: 'חיפוש קבצים וניווט בין מערכות',
-        subtitle: 'יכול לשרוף שעות של עבודה',
-        description: 'שעות יקרות שנשרפות בכל שבוע על חיפוש מסמכים בדרייב, מעבר בין קובצי אקסל שונים, העתקה ידנית של מידע והסברים שחוזרים על עצמם שוב ושוב.'
-      },
-      after: {
-        id: 'operations-after',
-        title: 'הסוכן יודע מה נמצא איפה',
-        subtitle: 'ובמקום לחפש עיוור הוא מוצא מהר',
-        description: 'שואלים את מוח העסק בשפה חופשית ומקבלים מיד את המידע המדויק — יחד עם הצעות מעשיות להמשך פעולה שהסוכן מכין עבורכם (ניסוח טיוטות, עדכון שדות והכנת משימות).'
-      }
-    },
-    {
-      id: 'control',
-      category: 'שליטה וניהול',
-      before: {
-        id: 'control-before',
-        title: 'שמירה על שליטה בעסק',
-        subtitle: 'גוזלת זמן, משאבים ותשומת לב',
-        description: 'כדי להחזיק שליטה אמיתית במה שקורה בעסק נדרש מאמץ מתמשך: לפנות לעובדים שונים, לבדוק בכמה מערכות במקביל ולהשקיע זמן יקר בהצלבת נתונים רק כדי לדעת איפה דברים עומדים.'
-      },
-      after: {
-        id: 'control-after',
-        title: 'קבלת תמונה כללית בשניות',
-        subtitle: 'בלי להמתין לאף אחד ושום דבר',
-        description: 'יוצרים את החיבורים והנהלים פעם אחת, ומקבלים תמונת מצב מדויקת ומרוכזת ישירות מחלון הצ\'אט שלכם. השליטה בעסק הופכת לפעולה של 3 שניות שמשאירה את מלוא תשומת הלב לצמיחה.'
-      }
-    }
-  ]
+  const contrastPairs = isEn
+    ? [
+        {
+          id: 'accuracy',
+          category: 'Data Reliability',
+          before: {
+            id: 'accuracy-before',
+            title: 'Generic AI invents facts',
+            subtitle: 'especially in longer chats',
+            description:
+              'Public models give broad answers and sometimes guess facts because they are disconnected from your actual business reality. You cannot rely on them in real workflows without double-checking every detail.',
+          },
+          after: {
+            id: 'accuracy-after',
+            title: 'Grounded in memory & real data',
+            subtitle: 'with transparent analysis of retrieved facts',
+            description:
+              'Deep mapping of your business DNA anchored directly in your approved systems and procedures. The agent operates strictly from defined sources and cites every data point transparently.',
+          },
+        },
+        {
+          id: 'operations',
+          category: 'Daily Operations',
+          before: {
+            id: 'operations-before',
+            title: 'Hunting files across systems',
+            subtitle: 'burns hours every single week',
+            description:
+              'Valuable hours lost every week searching Drive folders, jumping between spreadsheets, copying data manually, and repeating the same context over and over again.',
+          },
+          after: {
+            id: 'operations-after',
+            title: 'The agent knows where things live',
+            subtitle: 'and retrieves them immediately',
+            description:
+              'Ask your business brain in plain language and get the exact answer right away—alongside practical next steps the agent prepares for you (drafts, field updates, and tasks).',
+          },
+        },
+        {
+          id: 'control',
+          category: 'Control & Visibility',
+          before: {
+            id: 'control-before',
+            title: 'Keeping control of the business',
+            subtitle: 'drains time, energy & focus',
+            description:
+              'Maintaining a real picture of what is happening requires constant chasing: pinging team members, checking several tools in parallel, and manually cross-referencing numbers.',
+          },
+          after: {
+            id: 'control-after',
+            title: 'Full overview in seconds',
+            subtitle: 'without waiting on anyone',
+            description:
+              'Set up the connections and rules once, and get an accurate, consolidated snapshot straight inside your chat window. Visibility becomes a 3-second habit so your focus stays on growth.',
+          },
+        },
+      ]
+    : [
+        {
+          id: 'accuracy',
+          category: 'אמינות המידע',
+          before: {
+            id: 'accuracy-before',
+            title: 'ה-AI הכללי ממציא נתונים',
+            subtitle: 'ככל שמתארכת השיחה',
+            description:
+              'מודלים ציבוריים עונים תשובות כלליות ולעיתים מנחשים עובדות כי הם לא מחוברים למציאות של העסק שלכם. קשה להסתמך עליהם בתהליכי עבודה בלי לבדוק כל פרט בעצמכם.',
+          },
+          after: {
+            id: 'accuracy-after',
+            title: 'מסתמך על זיכרון ונתוני האמת',
+            subtitle: 'ומציע ניתוח של התוצאות שנשלפו',
+            description:
+              'אפיון מעמיק של ה-DNA העסקי ועיגון ישיר במערכות ובנהלי העבודה המאושרים שלכם. הסוכן פועל אך ורק מתוך מקורות המידע שהוגדרו, ומציג שקיפות מלאה לכל נתון.',
+          },
+        },
+        {
+          id: 'operations',
+          category: 'התפעול השוטף',
+          before: {
+            id: 'operations-before',
+            title: 'חיפוש קבצים וניווט בין מערכות',
+            subtitle: 'יכול לשרוף שעות של עבודה',
+            description:
+              'שעות יקרות שנשרפות בכל שבוע על חיפוש מסמכים בדרייב, מעבר בין קובצי אקסל שונים, העתקה ידנית של מידע והסברים שחוזרים על עצמם שוב ושוב.',
+          },
+          after: {
+            id: 'operations-after',
+            title: 'הסוכן יודע מה נמצא איפה',
+            subtitle: 'ובמקום לחפש עיוור הוא מוצא מהר',
+            description:
+              'שואלים את מוח העסק בשפה חופשית ומקבלים מיד את המידע המדויק — יחד עם הצעות מעשיות להמשך פעולה שהסוכן מכין עבורכם (ניסוח טיוטות, עדכון שדות והכנת משימות).',
+          },
+        },
+        {
+          id: 'control',
+          category: 'שליטה וניהול',
+          before: {
+            id: 'control-before',
+            title: 'שמירה על שליטה בעסק',
+            subtitle: 'גוזלת זמן, משאבים ותשומת לב',
+            description:
+              'כדי להחזיק שליטה אמיתית במה שקורה בעסק נדרש מאמץ מתמשך: לפנות לעובדים שונים, לבדוק בכמה מערכות במקביל ולהשקיע זמן יקר בהצלבת נתונים רק כדי לדעת איפה דברים עומדים.',
+          },
+          after: {
+            id: 'control-after',
+            title: 'קבלת תמונה כללית בשניות',
+            subtitle: 'בלי להמתין לאף אחד ושום דבר',
+            description:
+              "יוצרים את החיבורים והנהלים פעם אחת, ומקבלים תמונת מצב מדויקת ומרוכזת ישירות מחלון הצ'אט שלכם. השליטה בעסק הופכת לפעולה של 3 שניות שמשאירה את מלוא תשומת הלב לצמיחה.",
+          },
+        },
+      ]
 
   // Dismiss on click outside or Escape
   useEffect(() => {
@@ -87,9 +152,9 @@ export default function AIBrainContrast() {
           transition={{ duration: 0.5 }}
           className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-4"
         >
-          יש לנו כבר AI
+          {isEn ? 'We already use AI' : 'יש לנו כבר AI'}
           <span className="block text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue mt-1 sm:mt-1.5">
-            למה צריך להוסיף לו מוח?
+            {isEn ? 'Why add a Brain?' : 'למה צריך להוסיף לו מוח?'}
           </span>
         </motion.h2>
 
@@ -100,11 +165,23 @@ export default function AIBrainContrast() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-sm sm:text-base text-white/70 leading-relaxed font-light"
         >
-          כי מודל שפה כללי עונה יפה, אבל בלי חיבור למערכות העסק שלכם <br />
-          הוא מנחש תשובות שלא תואמות את המציאות.
-          <span className="block mt-1.5 sm:mt-2 text-white/80 font-normal">
-            הנה מה שמשתנה כשהסוכן מעוגן ישירות בנתוני האמת שלכם:
-          </span>
+          {isEn ? (
+            <>
+              Because a generic language model answers smoothly, yet without connecting to your business systems <br />
+              it guesses responses that don&apos;t match reality.
+              <span className="block mt-1.5 sm:mt-2 text-white/80 font-normal">
+                Here is what changes when your agent is grounded directly in your real data:
+              </span>
+            </>
+          ) : (
+            <>
+              כי מודל שפה כללי עונה יפה, אבל בלי חיבור למערכות העסק שלכם <br />
+              הוא מנחש תשובות שלא תואמות את המציאות.
+              <span className="block mt-1.5 sm:mt-2 text-white/80 font-normal">
+                הנה מה שמשתנה כשהסוכן מעוגן ישירות בנתוני האמת שלכם:
+              </span>
+            </>
+          )}
         </motion.p>
       </div>
 
@@ -215,7 +292,7 @@ export default function AIBrainContrast() {
                   }}
                   role="button"
                   tabIndex={0}
-                  aria-label="עם מוח AI"
+                  aria-label={isEn ? 'With an AI Brain' : 'עם מוח AI'}
                   aria-expanded={isArrowActive}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -242,7 +319,7 @@ export default function AIBrainContrast() {
                             {/* Dark Obsidian Glass Core */}
                             <div className="relative flex items-center px-3.5 py-1.5 rounded-[11px] bg-[#090712]/95 backdrop-blur-2xl whitespace-nowrap">
                               <span className="text-xs font-bold text-white tracking-wide">
-                                עם מוח AI
+                                {isEn ? 'With an AI Brain' : 'עם מוח AI'}
                               </span>
                             </div>
                           </div>
@@ -301,7 +378,7 @@ export default function AIBrainContrast() {
                   >
                     <svg
                       viewBox="0 0 44 36"
-                      className="w-full h-full"
+                      className={`w-full h-full ${isEn ? '-scale-x-100' : ''}`}
                       fill="none"
                       stroke="url(#contrastArrowGradMobile)"
                       strokeWidth="1.5"
@@ -373,7 +450,7 @@ export default function AIBrainContrast() {
                             ? 'text-red-400/60 hover:text-red-300 hover:bg-red-500/10'
                             : 'text-cyan-400/60 hover:text-cyan-300 hover:bg-cyan-500/10'
                         }`}
-                        aria-label="סגירה"
+                        aria-label={isEn ? 'Close' : 'סגירה'}
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>

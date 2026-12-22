@@ -9,6 +9,7 @@ import VirgoShowcase from '@/pages/VirgoShowcase'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import GlobalBackground from '@/components/layout/GlobalBackground'
+import { AIBrainLangProvider, useAIBrainLang } from '@/contexts/AIBrainLangContext'
 
 /**
  * Handles smooth scrolling to anchor links (like #contact) across page navigations.
@@ -16,15 +17,17 @@ import GlobalBackground from '@/components/layout/GlobalBackground'
 function ScrollManager() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { isEn } = useAIBrainLang();
 
   useEffect(() => {
-    const isHebrew = location.pathname.startsWith('/ai-brain');
+    const isAIBrainRoute = location.pathname.startsWith('/ai-brain');
+    const isHebrew = isAIBrainRoute && !isEn;
     document.documentElement.lang = isHebrew ? 'he' : 'en';
     document.documentElement.dir = isHebrew ? 'rtl' : 'ltr';
     if (location.pathname === '/') {
       document.title = 'Idan David-Aviv — AI Architect & Multi-Agent Systems';
     }
-  }, [location.pathname]);
+  }, [location.pathname, isEn]);
 
   useEffect(() => {
     // If we just digested a hash, don't trigger a scroll event (prevents bounce to top)
@@ -58,29 +61,31 @@ function ScrollManager() {
  */
 function App() {
   return (
-    <Router>
-      <ScrollManager />
-      <div className="min-h-screen text-white selection:bg-accent/30 flex flex-col items-center">
-        <GlobalBackground />
-        {/* Texture Layer */}
-        <div className="noise" />
+    <AIBrainLangProvider>
+      <Router>
+        <ScrollManager />
+        <div className="min-h-screen text-white selection:bg-accent/30 flex flex-col items-center">
+          <GlobalBackground />
+          {/* Texture Layer */}
+          <div className="noise" />
 
-        <Header />
+          <Header />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/ai-brain" element={<AIBrainPage />} />
-          {import.meta.env.DEV && (
-            <Route path="/design-lab" element={<DesignLab />} />
-          )}
-          <Route path="/spirit-research-lab" element={<SpiritResearchLabShowcase />} />
-          <Route path="/virgo-dna" element={<VirgoDNAShowcase />} />
-          <Route path="/virgo" element={<VirgoShowcase />} />
-        </Routes>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/ai-brain" element={<AIBrainPage />} />
+            {import.meta.env.DEV && (
+              <Route path="/design-lab" element={<DesignLab />} />
+            )}
+            <Route path="/spirit-research-lab" element={<SpiritResearchLabShowcase />} />
+            <Route path="/virgo-dna" element={<VirgoDNAShowcase />} />
+            <Route path="/virgo" element={<VirgoShowcase />} />
+          </Routes>
 
-        <Footer />
-      </div>
-    </Router>
+          <Footer />
+        </div>
+      </Router>
+    </AIBrainLangProvider>
   )
 }
 

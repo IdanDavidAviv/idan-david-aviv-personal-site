@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Calendar, MessageCircle, ArrowLeft, Paperclip } from 'lucide-react'
+import { Calendar, MessageCircle, ArrowLeft, ArrowRight, Paperclip } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useAIBrainLang } from '@/contexts/AIBrainLangContext'
 
 export default function AIBrainHero() {
+  const { isEn } = useAIBrainLang()
+  const ArrowIcon = isEn ? ArrowRight : ArrowLeft
   const [activeScenario, setActiveScenario] = useState<'status' | 'meeting'>('status')
 
   const [activeTooltip, setActiveTooltip] = useState<string | null>(null)
@@ -45,7 +48,7 @@ export default function AIBrainHero() {
       >
         <img
           src="/assets/ai-brain/hero-brain.png"
-          alt="Business AI Brain — מוח AI מותאם אישית לעסק"
+          alt={isEn ? 'Business AI Brain — Custom AI for your business' : 'Business AI Brain — מוח AI מותאם אישית לעסק'}
           className="w-full h-full object-contain drop-shadow-[0_0_25px_rgba(0,240,255,0.35)]"
           loading="eager"
         />
@@ -58,7 +61,7 @@ export default function AIBrainHero() {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight sm:leading-tight mb-6"
       >
-        מוח AI מותאם אישית לעסק <br />
+        {isEn ? 'Run Your Operations With a' : 'מוח AI מותאם אישית לעסק'} <br />
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan via-white to-idan-david-aviv-blue">
           Business AI Brain
         </span>
@@ -71,11 +74,23 @@ export default function AIBrainHero() {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="text-base sm:text-lg md:text-xl text-white/70 max-w-3xl mx-auto leading-relaxed mb-10 font-light"
       >
-        מחברים את הידע, הנהלים והמערכות שכבר קיימים בעסק <br className="hidden sm:block" />
-        למערכת AI שמבינה את ההקשר העסקי, מנתחת מידע ומכינה פעולות לביצוע
-        <span className="hidden sm:inline"> — </span>
-        <br className="sm:hidden" />
-        בשליטה ובאישור שלכם.
+        {isEn ? (
+          <>
+            Connect the knowledge, procedures, and systems your business already runs <br className="hidden sm:block" />
+            into an AI layer that understands context, analyzes data, and prepares actions
+            <span className="hidden sm:inline"> — </span>
+            <br className="sm:hidden" />
+            always under your control and approval.
+          </>
+        ) : (
+          <>
+            מחברים את הידע, הנהלים והמערכות שכבר קיימים בעסק <br className="hidden sm:block" />
+            למערכת AI שמבינה את ההקשר העסקי, מנתחת מידע ומכינה פעולות לביצוע
+            <span className="hidden sm:inline"> — </span>
+            <br className="sm:hidden" />
+            בשליטה ובאישור שלכם.
+          </>
+        )}
       </motion.p>
 
       {/* Quick CTAs */}
@@ -92,8 +107,8 @@ export default function AIBrainHero() {
           className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue text-white font-medium text-base shadow-[0_0_30px_rgba(44,179,241,0.4)] hover:shadow-[0_0_40px_rgba(44,179,241,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group"
         >
           <Calendar className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-          <span>בואו נמפה את מוח ה-AI לעסק שלכם</span>
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+          <span>{isEn ? 'Let’s map your Business AI Brain' : 'בואו נמפה את מוח ה-AI לעסק שלכם'}</span>
+          <ArrowIcon className={`w-4 h-4 transition-transform ${isEn ? 'group-hover:translate-x-1' : 'group-hover:-translate-x-1'}`} />
         </a>
 
         <a
@@ -103,7 +118,7 @@ export default function AIBrainHero() {
           className="w-full sm:w-auto px-7 py-4 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 text-white/90 font-medium text-base backdrop-blur-md active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 text-white hover:text-green-400 group"
         >
           <MessageCircle className="w-5 h-5 text-green-400 group-hover:scale-110 transition-transform" />
-          <span>פשוט דברו איתי בוואטסאפ</span>
+          <span>{isEn ? 'Or message me on WhatsApp' : 'פשוט דברו איתי בוואטסאפ'}</span>
         </a>
       </motion.div>
 
@@ -115,17 +130,21 @@ export default function AIBrainHero() {
         className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-4"
       >
         <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight mb-2">
-          רוצים לראות דוגמה?
+          {isEn ? 'Want to see an example?' : 'רוצים לראות דוגמה?'}
         </h3>
         <p className="text-sm sm:text-base md:text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan via-white to-idan-david-aviv-blue mb-4">
-          הנה צ&apos;אט עם סוכן AI עם המוח העסקי
+          {isEn
+            ? 'Here is a chat with an AI agent powered by a Business Brain'
+            : "הנה צ'אט עם סוכן AI עם המוח העסקי"}
         </p>
         <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs text-white/70 font-light">
-          <span>מבין את ההקשר</span>
-          <span className="text-idan-david-aviv-cyan font-bold">←</span>
-          <span>מצליב נתונים</span>
-          <span className="text-idan-david-aviv-cyan font-bold">←</span>
-          <span className="text-white/90 font-medium">מכין פעולה ומחכה לאישור</span>
+          <span>{isEn ? 'Understands context' : 'מבין את ההקשר'}</span>
+          <span className="text-idan-david-aviv-cyan font-bold">{isEn ? '→' : '←'}</span>
+          <span>{isEn ? 'Cross-references data' : 'מצליב נתונים'}</span>
+          <span className="text-idan-david-aviv-cyan font-bold">{isEn ? '→' : '←'}</span>
+          <span className="text-white/90 font-medium">
+            {isEn ? 'Prepares action & awaits approval' : 'מכין פעולה ומחכה לאישור'}
+          </span>
         </div>
       </motion.div>
 
@@ -140,7 +159,7 @@ export default function AIBrainHero() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2 px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-white/10 bg-white/[0.02]">
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs sm:text-sm font-semibold text-white/90">
-              סוכן AI עם מוח עסקי
+              {isEn ? 'AI Agent with Business Brain' : 'סוכן AI עם מוח עסקי'}
             </span>
           </div>
 
@@ -155,9 +174,9 @@ export default function AIBrainHero() {
                   : "text-white/60 hover:text-white hover:bg-white/5"
               )}
             >
-              <span>תרחיש 1</span>
+              <span>{isEn ? 'Scenario 1' : 'תרחיש 1'}</span>
               <span className="hidden sm:inline">
-                : תמונת מצב תפעולית
+                {isEn ? ': Operational Snapshot' : ': תמונת מצב תפעולית'}
               </span>
             </button>
             <button
@@ -169,9 +188,9 @@ export default function AIBrainHero() {
                   : "text-white/60 hover:text-white hover:bg-white/5"
               )}
             >
-              <span>תרחיש 2</span>
+              <span>{isEn ? 'Scenario 2' : 'תרחיש 2'}</span>
               <span className="hidden sm:inline">
-                : הכנה לפגישה
+                {isEn ? ': Meeting Prep' : ': הכנה לפגישה'}
               </span>
             </button>
           </div>
@@ -192,7 +211,9 @@ export default function AIBrainHero() {
                 {/* User Message */}
                 <div className="flex justify-start">
                   <div className="max-w-xl rounded-2xl rounded-tr-sm bg-white/[0.05] border border-white/10 p-4 text-white text-sm leading-relaxed shadow-sm">
-                    &quot;תן לי תמונת מצב על הפניות מהשבוע האחרון, ואיפה יש משימות שדורשות תשומת לב שלי.&quot;
+                    {isEn
+                      ? '"Give me a status snapshot on last week’s leads and highlight anything that needs my attention."'
+                      : '"תן לי תמונת מצב על הפניות מהשבוע האחרון, ואיפה יש משימות שדורשות תשומת לב שלי."'}
                   </div>
                 </div>
 
@@ -202,32 +223,50 @@ export default function AIBrainHero() {
                   <div className="flex flex-col items-start gap-1.5 text-xs text-white/50 pb-0.5">
                     <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/5 text-white/70">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      סריקת 12 לידים ב-CRM
+                      {isEn ? 'Scanning 12 leads in CRM' : 'סריקת 12 לידים ב-CRM'}
                     </span>
                     <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/5 text-white/70">
                       <span className="w-1.5 h-1.5 rounded-full bg-idan-david-aviv-cyan" />
-                      הצלבת תסריט שירות ומחירון 2026
+                      {isEn ? 'Cross-referencing playbook & 2026 pricing' : 'הצלבת תסריט שירות ומחירון 2026'}
                     </span>
                   </div>
 
                   {/* Direct Structured Answer */}
                   <div className="space-y-3 text-white/80 font-light">
                     <p className="font-medium text-white/95 text-sm">
-                      תמונת מצב שבועית (12 פניות בסך הכול):
+                      {isEn ? 'Weekly snapshot (12 leads total):' : 'תמונת מצב שבועית (12 פניות בסך הכול):'}
                     </p>
                     <ul className="space-y-2.5 list-none ps-0">
                       <li className="flex items-start gap-2">
                         <span className="text-emerald-400 font-semibold">•</span>
-                        <span><strong className="text-white font-medium">9 פניות:</strong> טופלו ותואמו בהצלחה לשיחת אפיון ראשונית.</span>
+                        <span>
+                          {isEn ? (
+                            <><strong className="text-white font-medium">9 leads:</strong> Handled and booked for an initial discovery call.</>
+                          ) : (
+                            <><strong className="text-white font-medium">9 פניות:</strong> טופלו ותואמו בהצלחה לשיחת אפיון ראשונית.</>
+                          )}
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-amber-400 font-semibold shrink-0">•</span>
                         <div className="space-y-1">
-                          <strong className="text-white font-medium">3 פניות ממתינות לאישורך:</strong>
+                          <strong className="text-white font-medium">
+                            {isEn ? '3 leads waiting for your approval:' : '3 פניות ממתינות לאישורך:'}
+                          </strong>
                           <div className="text-xs sm:text-sm text-white/70 space-y-1 pt-0.5">
-                            <div>1. <strong>חברת אלפא:</strong> ממתינים להצעת מחיר (14,500 ₪) לפי המחירון המעודכן.</div>
-                            <div>2. <strong>ד&quot;ר לוי:</strong> שאלה לגבי זמני אספקה לפי נוהל השירות.</div>
-                            <div>3. <strong>טק-סולושנס:</strong> בקשה להחרגה בתנאי התשלום (שוטף+60).</div>
+                            {isEn ? (
+                              <>
+                                <div>1. <strong>Alpha Corp:</strong> Waiting for a $4,000 proposal per updated pricing.</div>
+                                <div>2. <strong>Dr. Levy:</strong> Question about delivery timelines per service policy.</div>
+                                <div>3. <strong>TechSolutions:</strong> Request for a payment-terms exception (Net+60).</div>
+                              </>
+                            ) : (
+                              <>
+                                <div>1. <strong>חברת אלפא:</strong> ממתינים להצעת מחיר (14,500 ₪) לפי המחירון המעודכן.</div>
+                                <div>2. <strong>ד&quot;ר לוי:</strong> שאלה לגבי זמני אספקה לפי נוהל השירות.</div>
+                                <div>3. <strong>טק-סולושנס:</strong> בקשה להחרגה בתנאי התשלום (שוטף+60).</div>
+                              </>
+                            )}
                           </div>
                         </div>
                       </li>
@@ -236,10 +275,12 @@ export default function AIBrainHero() {
 
                   <div className="pt-2.5 sm:pt-3 border-t border-white/10 space-y-1">
                     <p className="text-xs sm:text-sm font-semibold text-idan-david-aviv-cyan">
-                      הצעות להמשך:
+                      {isEn ? 'Suggested next steps:' : 'הצעות להמשך:'}
                     </p>
                     <p className="text-white/95 text-sm sm:text-base font-medium">
-                      האם להכין טיוטות מענה מותאמות ללקוחות ולעדכן ב-CRM?
+                      {isEn
+                        ? 'Would you like me to draft tailored replies and update the CRM?'
+                        : 'האם להכין טיוטות מענה מותאמות ללקוחות ולעדכן ב-CRM?'}
                     </p>
                   </div>
                 </div>
@@ -256,7 +297,9 @@ export default function AIBrainHero() {
                 {/* User Message */}
                 <div className="flex justify-start">
                   <div className="max-w-xl rounded-2xl rounded-tr-sm bg-white/[0.05] border border-white/10 p-4 text-white text-sm leading-relaxed shadow-sm">
-                    &quot;יש לי עוד שעה שיחה עם לקוח חשוב. תזכיר לי מה הסיכום הקודם איתו, מה הנוהל שלנו לגבי החרגות, ומה אנחנו מציעים לו היום?&quot;
+                    {isEn
+                      ? '"I have a call with a key client in an hour. Remind me of our last summary, our exception policy, and what we should propose today."'
+                      : '"יש לי עוד שעה שיחה עם לקוח חשוב. תזכיר לי מה הסיכום הקודם איתו, מה הנוהל שלנו לגבי החרגות, ומה אנחנו מציעים לו היום?"'}
                   </div>
                 </div>
 
@@ -266,45 +309,65 @@ export default function AIBrainHero() {
                   <div className="flex flex-col items-start gap-1.5 text-xs text-white/50 pb-0.5">
                     <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/5 text-white/70">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      שליפת סיכום פגישה מ-Drive
+                      {isEn ? 'Pulling meeting summary from Drive' : 'שליפת סיכום פגישה מ-Drive'}
                     </span>
                     <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/5 text-white/70">
                       <span className="w-1.5 h-1.5 rounded-full bg-idan-david-aviv-blue" />
-                      קריאת נוהל התקשרות והחרגות
+                      {isEn ? 'Reading engagement & exception policy' : 'קריאת נוהל התקשרות והחרגות'}
                     </span>
                     <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/5 text-white/70">
                       <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                      סנכרון יומן Google Calendar
+                      {isEn ? 'Syncing Google Calendar' : 'סנכרון יומן Google Calendar'}
                     </span>
                   </div>
 
                   {/* Direct Structured Answer */}
                   <div className="space-y-3 text-white/80 font-light">
                     <p className="font-medium text-white/95 text-sm">
-                      תקציר לקראת הפגישה ב-14:00 (חברת נקסוס / רועי):
+                      {isEn ? 'Briefing for 14:00 call (Nexus / Roy):' : 'תקציר לקראת הפגישה ב-14:00 (חברת נקסוס / רועי):'}
                     </p>
                     <ul className="space-y-2.5 list-none ps-0">
                       <li className="flex items-start gap-2">
                         <span className="text-idan-david-aviv-cyan font-semibold">•</span>
-                        <span><strong className="text-white font-medium">סיכום קודם (12.9):</strong> סוכם על פיילוט לצוות המכירות. רועי הדגיש צורך קריטי באינטגרציה למערכת ה-ERP הקיימת.</span>
+                        <span>
+                          {isEn ? (
+                            <><strong className="text-white font-medium">Last summary (Sep 12):</strong> Agreed on a sales-team pilot. Roy highlighted critical integration with their existing ERP.</>
+                          ) : (
+                            <><strong className="text-white font-medium">סיכום קודם (12.9):</strong> סוכם על פיילוט לצוות המכירות. רועי הדגיש צורך קריטי באינטגרציה למערכת ה-ERP הקיימת.</>
+                          )}
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-idan-david-aviv-cyan font-semibold">•</span>
-                        <span><strong className="text-white font-medium">מדיניות החרגות:</strong> אין אישור לחרוג מתנאי תשלום שוטף+30 ללא אישור הנהלה. הנחת פיילוט מוגבלת ל-10% מקסימום.</span>
+                        <span>
+                          {isEn ? (
+                            <><strong className="text-white font-medium">Exception policy:</strong> No deviation past Net+30 without executive approval. Pilot discount capped at 10%.</>
+                          ) : (
+                            <><strong className="text-white font-medium">מדיניות החרגות:</strong> אין אישור לחרוג מתנאי תשלום שוטף+30 ללא אישור הנהלה. הנחת פיילוט מוגבלת ל-10% מקסימום.</>
+                          )}
+                        </span>
                       </li>
                       <li className="flex items-start gap-2">
                         <span className="text-idan-david-aviv-cyan font-semibold">•</span>
-                        <span><strong className="text-white font-medium">הצעת ערך לשיחה היום:</strong> להציג התממשקות ישירה ל-ERP דרך API קיים, ללא עלות פיתוח מותאם.</span>
+                        <span>
+                          {isEn ? (
+                            <><strong className="text-white font-medium">Today’s value prop:</strong> Offer direct ERP integration via existing API with zero custom dev fee.</>
+                          ) : (
+                            <><strong className="text-white font-medium">הצעת ערך לשיחה היום:</strong> להציג התממשקות ישירה ל-ERP דרך API קיים, ללא עלות פיתוח מותאם.</>
+                          )}
+                        </span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="pt-2.5 sm:pt-3 border-t border-white/10 space-y-1">
                     <p className="text-xs sm:text-sm font-semibold text-idan-david-aviv-cyan">
-                      הצעות להמשך:
+                      {isEn ? 'Suggested next steps:' : 'הצעות להמשך:'}
                     </p>
                     <p className="text-white/95 text-sm sm:text-base font-medium">
-                      האם להפיק עבורך תקציר מנהלים ממוקד לנייד ולסנכרן את הדגשים לכרטיס הלקוח ב-CRM לפני הפגישה?
+                      {isEn
+                        ? 'Should I generate a mobile executive brief and sync these highlights to the CRM before the call?'
+                        : 'האם להפיק עבורך תקציר מנהלים ממוקד לנייד ולסנכרן את הדגשים לכרטיס הלקוח ב-CRM לפני הפגישה?'}
                     </p>
                   </div>
                 </div>
@@ -327,15 +390,15 @@ export default function AIBrainHero() {
               name="ai-brain-demo-input"
               type="text"
               readOnly
-              aria-label="דוגמה לשאלה לסוכן AI עם מוח עסקי"
-              placeholder="שאלו כל שאלה על העסק, הנהלים או הנתונים..."
+              aria-label={isEn ? 'Sample question for AI agent with Business Brain' : 'דוגמה לשאלה לסוכן AI עם מוח עסקי'}
+              placeholder={isEn ? 'Ask anything about your business, policies, or data...' : 'שאלו כל שאלה על העסק, הנהלים או הנתונים...'}
               className="w-full bg-transparent text-xs sm:text-sm text-white/90 placeholder:text-white/35 focus:outline-none cursor-default select-none"
             />
 
             {/* Send Button */}
             <div className="flex items-center gap-1.5 ms-2 shrink-0">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue flex items-center justify-center text-black shadow-md shadow-cyan-950/50 cursor-pointer hover:opacity-90 active:scale-95 transition-all">
-                <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#050510]" />
+                <ArrowIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#050510]" />
               </div>
             </div>
           </div>
@@ -351,7 +414,7 @@ export default function AIBrainHero() {
           className="inline-flex items-center gap-3.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl border border-white/10 bg-[#050510]/70 backdrop-blur-xl shadow-lg shadow-black/40"
         >
           <span className="text-xs sm:text-sm text-white/50 font-medium whitespace-nowrap">
-            עובד עם:
+            {isEn ? 'Works with:' : 'עובד עם:'}
           </span>
 
           <div className="flex items-center gap-2" dir="ltr">

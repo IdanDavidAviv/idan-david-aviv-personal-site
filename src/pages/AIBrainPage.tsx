@@ -6,19 +6,31 @@ import AIBrainStepper from '@/components/ai-brain/AIBrainStepper'
 import AIBrainRealityCheck from '@/components/ai-brain/AIBrainRealityCheck'
 import AIBrainConversion from '@/components/ai-brain/AIBrainConversion'
 import AIBrainFloatingCTA from '@/components/ai-brain/AIBrainFloatingCTA'
+import { useAIBrainLang } from '@/contexts/AIBrainLangContext'
 
 /**
  * AIBrainPage - Commercial Flagship Offering Page (/ai-brain)
- * Modular orchestration of all 7 core sections with full RTL compliance.
+ * Supports live HE (RTL) / EN (LTR) switching on the same route
+ * while keeping the global Header locked to LTR.
  */
 export default function AIBrainPage() {
+  const { isEn } = useAIBrainLang()
+
   useEffect(() => {
-    document.title = "מוח AI לעסק | עידן דוד אביב"
     window.scrollTo(0, 0)
   }, [])
 
+  useEffect(() => {
+    document.title = isEn
+      ? 'Business AI Brain | Idan David-Aviv'
+      : 'מוח AI לעסק | עידן דוד אביב'
+  }, [isEn])
+
   return (
-    <div dir="rtl" className="w-full min-h-screen pt-24 sm:pt-20 pb-8 sm:pb-10 selection:bg-idan-david-aviv-cyan/30 text-white">
+    <div
+      dir={isEn ? 'ltr' : 'rtl'}
+      className="w-full min-h-screen pt-24 sm:pt-20 pb-8 sm:pb-10 selection:bg-idan-david-aviv-cyan/30 text-white"
+    >
       <AIBrainHero />
       <AIBrainContrast />
       <AIBrainBento />
