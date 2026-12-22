@@ -323,8 +323,11 @@ export default function AIBrainHero() {
 
             {/* Input field */}
             <input
+              id="ai-brain-demo-input"
+              name="ai-brain-demo-input"
               type="text"
               readOnly
+              aria-label="דוגמה לשאלה לסוכן AI עם מוח עסקי"
               placeholder="שאלו כל שאלה על העסק, הנהלים או הנתונים..."
               className="w-full bg-transparent text-xs sm:text-sm text-white/90 placeholder:text-white/35 focus:outline-none cursor-default select-none"
             />

@@ -100,12 +100,12 @@ export default function Contact() {
                 target={method.isCopy ? undefined : "_blank"}
                 rel={method.isCopy ? undefined : "noopener noreferrer"}
                 className={cn(
-                  "flex items-center gap-3 px-6 py-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 text-white/80 transition-all duration-300 text-base md:text-lg",
+                  "flex items-center justify-center gap-3 px-6 py-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 text-white/80 transition-all duration-300 text-base md:text-lg",
                   method.color
                 )}
               >
                 <div className="scale-110">{method.icon}</div>
-                <span className="font-light tracking-wide min-w-[70px] text-left">{method.name}</span>
+                <span className="font-light tracking-wide">{method.name}</span>
               </Element>
             )
           })}

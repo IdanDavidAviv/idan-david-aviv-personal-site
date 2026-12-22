@@ -8,9 +8,12 @@ import { Brain, BrainCircuit, FlaskConical } from 'lucide-react'
  */
 export default function Header() {
     const location = useLocation()
+    const isHome = location.pathname === '/'
     const isAIBrain = location.pathname.startsWith('/ai-brain')
+    const isSRL = location.pathname.startsWith('/spirit-research-lab')
     return (
         <motion.header
+            dir="ltr"
             initial={{ y: -100 }}
             animate={{ y: 0 }}
             className="fixed top-0 left-0 right-0 z-[500] h-20 flex items-center justify-between px-3 sm:px-6 md:px-12 pointer-events-none bg-gradient-to-b from-[#060913]/90 via-[#060913]/55 to-transparent backdrop-blur-[3px]"
@@ -20,10 +23,12 @@ export default function Header() {
                 <Link
                     to="/"
                     className={cn(
-                        "px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#1d4ed8]/60 bg-[#1d4ed8]/15",
-                        "text-xs sm:text-sm font-medium text-white hover:bg-[#1d4ed8]/25 hover:border-[#1d4ed8]/80 transition-all",
-                        "backdrop-blur-md flex items-center gap-1.5 sm:gap-2 group shadow-[0_0_22px_-2px_rgba(29,78,216,0.9)]",
-                        "whitespace-nowrap snap-center active:scale-95 touch-manipulation"
+                        "px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border transition-all",
+                        "text-xs sm:text-sm font-medium text-white backdrop-blur-md flex items-center gap-1.5 sm:gap-2 group",
+                        "whitespace-nowrap snap-center active:scale-95 touch-manipulation",
+                        isHome
+                            ? "border-[#1d4ed8]/80 bg-[#1d4ed8]/25 shadow-[0_0_22px_-2px_rgba(29,78,216,0.9)]"
+                            : "border-[#1d4ed8]/30 bg-[#1d4ed8]/10 hover:bg-[#1d4ed8]/20 hover:border-[#1d4ed8]/60"
                     )}>
                     <Brain className="w-4 h-4 sm:w-5 sm:h-5 text-[#60a5fa] group-hover:rotate-12 transition-transform" />
                     Me
@@ -31,10 +36,12 @@ export default function Header() {
                 <Link
                     to="/ai-brain"
                     className={cn(
-                        "px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 bg-white/15",
-                        "text-xs sm:text-sm font-semibold text-white hover:bg-white/25 hover:border-white transition-all",
-                        "backdrop-blur-md flex items-center gap-1.5 sm:gap-2 group shadow-[0_0_25px_rgba(255,255,255,0.55)]",
-                        "whitespace-nowrap snap-center active:scale-95 touch-manipulation"
+                        "px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border transition-all",
+                        "text-xs sm:text-sm font-semibold text-white backdrop-blur-md flex items-center gap-1.5 sm:gap-2 group",
+                        "whitespace-nowrap snap-center active:scale-95 touch-manipulation",
+                        isAIBrain
+                            ? "border-white/85 bg-white/20 shadow-[0_0_24px_rgba(255,255,255,0.5)]"
+                            : "border-white/30 bg-white/10 hover:bg-white/20 hover:border-white/60 shadow-[0_0_12px_rgba(255,255,255,0.18)]"
                     )}
                 >
                     <BrainCircuit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white -scale-x-100 group-hover:rotate-12 transition-transform" />
@@ -45,13 +52,15 @@ export default function Header() {
                         <Link
                             to="/spirit-research-lab"
                             className={cn(
-                                "px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-idan-david-aviv-purple/20 bg-idan-david-aviv-purple/10",
-                                "text-xs sm:text-sm font-medium text-white hover:bg-idan-david-aviv-purple/20 transition-all",
-                                "backdrop-blur-md flex items-center gap-1.5 sm:gap-2 group shadow-[0_0_15px_-3px_rgba(122,43,189,0.8)]",
-                                "whitespace-nowrap snap-center active:scale-95 touch-manipulation"
+                                "px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border transition-all",
+                                "text-xs sm:text-sm font-medium text-white backdrop-blur-md flex items-center gap-1.5 sm:gap-2 group",
+                                "whitespace-nowrap snap-center active:scale-95 touch-manipulation",
+                                isSRL
+                                    ? "border-idan-david-aviv-purple/75 bg-idan-david-aviv-purple/25 shadow-[0_0_20px_-2px_rgba(122,43,189,0.9)]"
+                                    : "border-idan-david-aviv-purple/25 bg-idan-david-aviv-purple/10 hover:bg-idan-david-aviv-purple/20 shadow-[0_0_12px_-3px_rgba(122,43,189,0.55)]"
                             )}
                         >
-                            <FlaskConical className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-idan-david-aviv-purple/60 group-hover:rotate-12 transition-transform" />
+                            <FlaskConical className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-idan-david-aviv-purple/70 group-hover:rotate-12 transition-transform" />
                             Spirit Research Lab
                         </Link>
                         {import.meta.env.DEV && (
