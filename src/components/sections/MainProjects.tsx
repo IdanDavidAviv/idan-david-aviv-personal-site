@@ -16,7 +16,7 @@ export default function MainProjects() {
       status: "Flagship",
       route: "/ai-brain",
       image: "/assets/ai-brain/hero-brain.png",
-      theme: "virgo"
+      theme: "ai-brain"
     },
     {
       section: "Spirit Research Lab",
@@ -30,6 +30,14 @@ export default function MainProjects() {
 
   const getThemeClasses = (theme: string) => {
     switch (theme) {
+      case "ai-brain": // Crisp White (matching Header AI Brain pill)
+        return {
+          border: "border-white/30 hover:border-white/75",
+          shadow: "hover:shadow-[0_0_40px_-8px_rgba(255,255,255,0.35)]",
+          text: "group-hover:text-white",
+          glow: "bg-white/20",
+          badge: "text-white border-white/35 bg-white/10"
+        };
       case "virgo": // Cyan
         return {
           border: "border-idan-david-aviv-cyan/20 hover:border-idan-david-aviv-cyan/50",
