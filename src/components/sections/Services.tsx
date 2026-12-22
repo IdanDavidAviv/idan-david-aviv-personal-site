@@ -3,14 +3,53 @@ import { Link } from 'react-router-dom'
 import { BrainCircuit, Bot, Layers, Compass, ArrowUpRight } from 'lucide-react'
 import Section from '@/components/ui/Section'
 
+type ServiceAccent = 'white' | 'gold' | 'purple' | 'blue'
+
 interface ServiceItem {
     title: string;
     description: string;
     icon: React.ReactNode;
+    accent: ServiceAccent;
     badge?: string;
     link?: string;
     linkText?: string;
-    isFlagship?: boolean;
+}
+
+const ACCENT_STYLES: Record<ServiceAccent, {
+    cardBorder: string;
+    iconBox: string;
+    badge: string;
+    titleHover: string;
+    link: string;
+}> = {
+    white: {
+        cardBorder: 'border-white/35 hover:border-white/75 hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)]',
+        iconBox: 'bg-white/10 group-hover:bg-white/20',
+        badge: 'bg-white/10 text-white border-white/35',
+        titleHover: 'group-hover:text-white',
+        link: 'text-white/90 hover:text-white',
+    },
+    gold: {
+        cardBorder: 'border-idan-david-aviv-gold/35 hover:border-idan-david-aviv-gold/70 hover:shadow-[0_0_40px_-10px_rgba(251,191,36,0.28)]',
+        iconBox: 'bg-idan-david-aviv-gold/10 group-hover:bg-idan-david-aviv-gold/20',
+        badge: 'bg-idan-david-aviv-gold/10 text-idan-david-aviv-gold border-idan-david-aviv-gold/35',
+        titleHover: 'group-hover:text-idan-david-aviv-gold',
+        link: 'text-idan-david-aviv-gold hover:text-white',
+    },
+    purple: {
+        cardBorder: 'border-idan-david-aviv-purple/30 hover:border-idan-david-aviv-purple/65 hover:shadow-[0_0_40px_-10px_rgba(168,85,247,0.28)]',
+        iconBox: 'bg-idan-david-aviv-purple/10 group-hover:bg-idan-david-aviv-purple/20',
+        badge: 'bg-idan-david-aviv-purple/10 text-purple-300 border-idan-david-aviv-purple/30',
+        titleHover: 'group-hover:text-purple-300',
+        link: 'text-purple-300 hover:text-white',
+    },
+    blue: {
+        cardBorder: 'border-[#1d4ed8]/35 hover:border-[#60a5fa]/65 hover:shadow-[0_0_40px_-10px_rgba(29,78,216,0.35)]',
+        iconBox: 'bg-[#1d4ed8]/15 group-hover:bg-[#1d4ed8]/25',
+        badge: 'bg-[#1d4ed8]/15 text-[#60a5fa] border-[#1d4ed8]/40',
+        titleHover: 'group-hover:text-[#60a5fa]',
+        link: 'text-[#60a5fa] hover:text-white',
+    },
 }
 
 const SERVICES: ServiceItem[] = [
@@ -18,25 +57,30 @@ const SERVICES: ServiceItem[] = [
         title: "Business AI Brain",
         badge: "Flagship Architecture",
         description: "Sovereign enterprise AI infrastructure connecting your files, CRM, and team knowledge into a dedicated reasoning engine with deterministic truth data.",
-        icon: <BrainCircuit className="w-6 h-6 text-idan-david-aviv-cyan -scale-x-100" />,
+        icon: <BrainCircuit className="w-6 h-6 text-white -scale-x-100" />,
+        accent: "white",
         link: "/ai-brain",
         linkText: "Explore AI Brain",
-        isFlagship: true,
     },
     {
         title: "Autonomous AI Agents",
         description: "Custom multi-agent workflows and background agentic systems designed to execute complex, multi-step operations without manual intervention.",
         icon: <Bot className="w-6 h-6 text-idan-david-aviv-gold" />,
+        accent: "gold",
     },
     {
         title: "AI Architecture & Systems Integration",
         description: "Practical, secure integration of LLMs with your existing operational stack — Monday, Priority, CRM, APIs, and proprietary databases.",
-        icon: <Layers className="w-6 h-6 text-idan-david-aviv-gold" />,
+        icon: <Layers className="w-6 h-6 text-purple-300" />,
+        accent: "purple",
+        link: "/spirit-research-lab",
+        linkText: "See Live Platform Case Study",
     },
     {
         title: "Strategic AI Consulting",
         description: "Direct, 1-on-1 technical guidance for founders and leadership teams. We map bottlenecks, eliminate noise, and design your AI roadmap.",
-        icon: <Compass className="w-6 h-6 text-idan-david-aviv-gold" />,
+        icon: <Compass className="w-6 h-6 text-[#60a5fa]" />,
+        accent: "blue",
     }
 ]
 
@@ -73,43 +117,35 @@ export default function Services() {
     )
 }
 
-function ServiceCard({ title, description, icon, badge, link, linkText, isFlagship, index }: ServiceItem & { index: number }) {
+function ServiceCard({ title, description, icon, accent, badge, link, linkText, index }: ServiceItem & { index: number }) {
+    const styles = ACCENT_STYLES[accent]
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 + index * 0.1 }}
-            className={`flex flex-col p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-3xl border transition-all duration-500 group relative overflow-hidden ${
-                isFlagship
-                    ? 'border-idan-david-aviv-cyan/30 hover:border-idan-david-aviv-cyan/60 hover:shadow-[0_0_40px_-10px_rgba(0,240,255,0.2)]'
-                    : 'border-white/10 hover:border-idan-david-aviv-gold/40'
-            }`}
+            className={`flex flex-col p-8 rounded-[2rem] bg-white/[0.02] backdrop-blur-3xl border transition-all duration-500 group relative overflow-hidden ${styles.cardBorder}`}
         >
             <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
             <div className="flex items-center justify-between mb-6">
                 <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] ${
-                        isFlagship
-                            ? 'bg-idan-david-aviv-cyan/10 group-hover:bg-idan-david-aviv-cyan/20'
-                            : 'bg-white/5 group-hover:bg-idan-david-aviv-gold/10'
-                    }`}
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-500 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)] ${styles.iconBox}`}
                 >
                     {icon}
                 </div>
 
                 {badge && (
-                    <span className="text-[10px] uppercase tracking-wider px-3 py-1 rounded-full bg-idan-david-aviv-cyan/10 text-idan-david-aviv-cyan border border-idan-david-aviv-cyan/25 font-mono font-medium">
+                    <span className={`text-[10px] uppercase tracking-wider px-3 py-1 rounded-full border font-mono font-medium ${styles.badge}`}>
                         {badge}
                     </span>
                 )}
             </div>
 
             <h3
-                className={`text-2xl font-bold text-white mb-3 tracking-tight transition-colors duration-500 ${
-                    isFlagship ? 'group-hover:text-idan-david-aviv-cyan' : 'group-hover:text-idan-david-aviv-gold'
-                }`}
+                className={`text-2xl font-bold text-white mb-3 tracking-tight transition-colors duration-500 ${styles.titleHover}`}
             >
                 {title}
             </h3>
@@ -122,7 +158,7 @@ function ServiceCard({ title, description, icon, badge, link, linkText, isFlagsh
                 <div className="pt-4 mt-auto">
                     <Link
                         to={link}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-idan-david-aviv-cyan hover:text-white transition-colors duration-300 group/link"
+                        className={`inline-flex items-center gap-2 text-sm font-medium transition-colors duration-300 group/link ${styles.link}`}
                     >
                         <span>{linkText}</span>
                         <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />

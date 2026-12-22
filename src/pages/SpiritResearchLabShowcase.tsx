@@ -462,6 +462,20 @@ export default function SpiritResearchLabShowcase() {
                 {/* 6. Unified First-Person Closing CTA */}
                 <Section id="cta" className="py-16 sm:py-24 px-5 sm:px-6 text-center border-t border-white/10 bg-[#0d041a]/70">
                     <div className="max-w-3xl mx-auto space-y-7">
+                        {/* Subtle Cross-Link Bridge to Business AI Brain */}
+                        <div className="rounded-2xl border border-idan-david-aviv-cyan/25 bg-[#091224]/85 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                            <p className="text-xs sm:text-sm text-white/80 font-light text-center sm:text-left">
+                                Already running a business with existing tools and want to add an AI layer on top?
+                            </p>
+                            <Link
+                                to="/ai-brain"
+                                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-idan-david-aviv-cyan hover:text-white transition-colors whitespace-nowrap shrink-0"
+                            >
+                                Explore Business AI Brain
+                                <ChevronRight className="w-4 h-4" />
+                            </Link>
+                        </div>
+
                         <h3 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
                             From 0 to Production <br /> <span className="text-gold-400">At your own pace.</span>
                         </h3>

@@ -11,7 +11,7 @@
     "ai:prerender": "tsx scripts/prerender.ts",
     "audio:generate": "node .agent/skills/audio_narrative_engine/scripts/generate-audio.cjs",
     "preview": "vite preview",
-    "preview:deploy": "npm run build && firebase hosting:channel:deploy dev --expires 30d",
+    "preview:deploy": "npm run build && firebase hosting:channel:deploy dev --project idan-david-aviv --expires 30d",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude \"tests/**\"",
