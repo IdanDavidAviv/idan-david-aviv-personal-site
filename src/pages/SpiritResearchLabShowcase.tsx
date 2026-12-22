@@ -48,18 +48,11 @@ const PRODUCT_SCREENS_EN = [
         src: '/assets/srl/name_simulator.png'
     },
     {
-        id: 'astrology',
-        label: 'Astrology',
-        title: 'Western Birth Chart Engine',
-        caption: 'Complex multi-layered calculations translated into a clean, readable personal research interface.',
-        src: '/assets/srl/astrology_preview.png'
-    },
-    {
-        id: 'saved-maps',
-        label: 'Saved Maps',
-        title: 'Personal Research Database (RLS)',
-        caption: 'Authenticated user accounts storing saved profiles securely with database-level Supabase RLS isolation.',
-        src: '/assets/srl/saved_maps_showcase.png'
+        id: 'shabtai',
+        label: 'Shabtai Map',
+        title: 'Kabbalistic Shabtai Calculation Engine',
+        caption: 'Complex traditional formulas computed deterministically and rendered as a clean, interactive visual map.',
+        src: '/assets/srl/shabtai_preview.png'
     }
 ]
 
@@ -93,18 +86,11 @@ const PRODUCT_SCREENS_HE = [
         src: '/assets/srl/name_simulator.png'
     },
     {
-        id: 'astrology',
-        label: 'אסטרולוגיה',
-        title: 'מנוע מפת לידה אסטרולוגית',
-        caption: 'חישובים מורכבים רב-שכבתיים המתורגמים לממשק מחקר אישי נקי וקריא.',
-        src: '/assets/srl/astrology_preview.png'
-    },
-    {
-        id: 'saved-maps',
-        label: 'מפות שמורות',
-        title: 'מאגר מחקר אישי (RLS)',
-        caption: 'חשבונות משתמשים מאומתים השומרים פרופילים בצורה מאובטחת עם בידוד ברמת מסד הנתונים (Supabase RLS).',
-        src: '/assets/srl/saved_maps_showcase.png'
+        id: 'shabtai',
+        label: 'מפת שבתאי',
+        title: 'מנוע חישוב מפת שבתאי',
+        caption: 'נוסחאות קבליות מורכבות המחושבות בצורה דטרמיניסטית ומוצגות כמפה ויזואלית אינטראקטיבית ונקייה.',
+        src: '/assets/srl/shabtai_preview.png'
     }
 ]
 
