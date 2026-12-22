@@ -1,15 +1,16 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, lazy, Suspense } from 'react'
 import Home from '@/pages/Home'
 import AIBrainPage from '@/pages/AIBrainPage'
-import DesignLab from '@/pages/DesignLab'
 import SpiritResearchLabShowcase from '@/pages/SpiritResearchLabShowcase'
-import VirgoDNAShowcase from '@/pages/VirgoDNAShowcase'
-import VirgoShowcase from '@/pages/VirgoShowcase'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import GlobalBackground from '@/components/layout/GlobalBackground'
 import { AIBrainLangProvider, useAIBrainLang } from '@/contexts/AIBrainLangContext'
+
+const DesignLab = lazy(() => import('@/pages/DesignLab'))
+const VirgoDNAShowcase = lazy(() => import('@/pages/VirgoDNAShowcase'))
+const VirgoShowcase = lazy(() => import('@/pages/VirgoShowcase'))
 
 /**
  * Handles smooth scrolling to anchor links (like #contact) across page navigations.
@@ -77,16 +78,18 @@ function App() {
 
           <Header />
 
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/ai-brain" element={<AIBrainPage />} />
-            {import.meta.env.DEV && (
-              <Route path="/design-lab" element={<DesignLab />} />
-            )}
-            <Route path="/spirit-research-lab" element={<SpiritResearchLabShowcase />} />
-            <Route path="/virgo-dna" element={<VirgoDNAShowcase />} />
-            <Route path="/virgo" element={<VirgoShowcase />} />
-          </Routes>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/ai-brain" element={<AIBrainPage />} />
+              {import.meta.env.DEV && (
+                <Route path="/design-lab" element={<DesignLab />} />
+              )}
+              <Route path="/spirit-research-lab" element={<SpiritResearchLabShowcase />} />
+              <Route path="/virgo-dna" element={<VirgoDNAShowcase />} />
+              <Route path="/virgo" element={<VirgoShowcase />} />
+            </Routes>
+          </Suspense>
 
           <Footer />
         </div>
