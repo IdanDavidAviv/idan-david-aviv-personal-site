@@ -148,7 +148,7 @@ export default function AIBrainContrast() {
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5 }}
           className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-4"
         >
@@ -161,7 +161,7 @@ export default function AIBrainContrast() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-sm sm:text-base text-white/70 leading-relaxed font-light"
         >

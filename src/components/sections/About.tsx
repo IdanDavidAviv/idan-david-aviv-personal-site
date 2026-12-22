@@ -91,7 +91,7 @@ export default function About() {
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 'some' }}
       >
         <div className="flex items-center gap-6 mb-12">
           <h2 className="text-3xl font-bold text-gradient m-0">{isHe ? 'אודות' : 'About'}</h2>
@@ -105,7 +105,7 @@ export default function About() {
               >
                 {isPlaying ? <Pause className="w-4 h-4 text-white" /> : <Play className="w-4 h-4 text-white ml-0.5" />}
               </button>
-              <div className="text-xs font-mono text-white/40 uppercase tracking-widest">
+              <div className="text-xs font-mono text-white/60 uppercase tracking-widest">
                 {isPlaying ? 'Narrating...' : 'Listen to my story'}
               </div>
             </div>

@@ -46,7 +46,7 @@ export default function AIBrainRealityCheck() {
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.5 }}
         className="rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-2xl p-6 sm:p-10 relative shadow-2xl overflow-hidden"
       >

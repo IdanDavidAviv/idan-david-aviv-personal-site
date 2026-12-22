@@ -97,7 +97,7 @@ export default function AIBrainStepper() {
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5 }}
           className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight"
         >
@@ -213,7 +213,7 @@ export default function AIBrainStepper() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.5, delay: 0.1 }}
         className="text-center mt-6 sm:mt-8 relative z-0"
       >

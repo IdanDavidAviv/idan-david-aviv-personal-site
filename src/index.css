@@ -152,17 +152,6 @@
 }
 
 
-/* subtle noise overlay */
-.noise {
-  position: fixed;
-  inset: 0;
-  background-image: url('/assets/noise.png');
-  mix-blend-mode: overlay;
-  opacity: 0.05;
-  pointer-events: none;
-  z-index: 50;
-}
-
 /* Custom Premium Scrollbar for Dark Mode */
 .premium-scrollbar::-webkit-scrollbar {
   width: 6px;
