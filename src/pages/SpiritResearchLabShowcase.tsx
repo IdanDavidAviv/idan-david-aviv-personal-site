@@ -27,18 +27,11 @@ const PRODUCT_SCREENS_EN = [
         src: '/assets/srl/ai_chat_gate.png'
     },
     {
-        id: 'knowledge-graph',
-        label: 'Knowledge Graph',
-        title: 'Interactive 3D Celestial Network',
-        caption: 'Custom interactive node-link data visualization with live filtering across elements, signs, and relationships.',
-        src: '/assets/srl/knowledge_graph.png'
-    },
-    {
-        id: 'sky-state',
-        label: 'Live Sky State',
-        title: 'Real-Time Planetary Dashboard',
-        caption: 'High-precision live astronomical engine (Swiss Ephemeris) showing exact degrees, ingresses, and retrogrades.',
-        src: '/assets/srl/sky_state.png'
+        id: 'shabtai',
+        label: 'Shabtai Map',
+        title: 'Kabbalistic Shabtai Calculation Engine',
+        caption: 'Complex traditional formulas computed deterministically and rendered as a clean, interactive visual map.',
+        src: '/assets/srl/shabtai_preview.png'
     },
     {
         id: 'name-simulator',
@@ -48,11 +41,18 @@ const PRODUCT_SCREENS_EN = [
         src: '/assets/srl/name_simulator.png'
     },
     {
-        id: 'shabtai',
-        label: 'Shabtai Map',
-        title: 'Kabbalistic Shabtai Calculation Engine',
-        caption: 'Complex traditional formulas computed deterministically and rendered as a clean, interactive visual map.',
-        src: '/assets/srl/shabtai_preview.png'
+        id: 'sky-state',
+        label: 'Live Sky State',
+        title: 'Real-Time Planetary Dashboard',
+        caption: 'High-precision live astronomical engine (Swiss Ephemeris) showing exact degrees, ingresses, and retrogrades.',
+        src: '/assets/srl/sky_state.png'
+    },
+    {
+        id: 'knowledge-graph',
+        label: 'Knowledge Graph',
+        title: 'Interactive 3D Celestial Network',
+        caption: 'Custom interactive node-link data visualization with live filtering across elements, signs, and relationships.',
+        src: '/assets/srl/knowledge_graph.png'
     }
 ]
 
@@ -65,18 +65,11 @@ const PRODUCT_SCREENS_HE = [
         src: '/assets/srl/ai_chat_gate.png'
     },
     {
-        id: 'knowledge-graph',
-        label: 'רשת הקשרים',
-        title: 'רשת קשרים שמימיים אינטראקטיבית',
-        caption: 'ויזואליזציית נתונים תלת-ממדית מותאמת אישית עם סינון חי בין יסודות, מזלות וקשרים.',
-        src: '/assets/srl/knowledge_graph.png'
-    },
-    {
-        id: 'sky-state',
-        label: 'מצב השמיים',
-        title: 'דשבורד מצב שמיים בזמן אמת',
-        caption: 'מנוע אסטרונומי מדויק (Swiss Ephemeris) המציג מעלות מדויקות, מעברי מזל ונסיגות לפי מיקום וזמן.',
-        src: '/assets/srl/sky_state.png'
+        id: 'shabtai',
+        label: 'מפת שבתאי',
+        title: 'מנוע חישוב מפת שבתאי',
+        caption: 'נוסחאות קבליות מורכבות המחושבות בצורה דטרמיניסטית ומוצגות כמפה ויזואלית אינטראקטיבית ונקייה.',
+        src: '/assets/srl/shabtai_preview.png'
     },
     {
         id: 'name-simulator',
@@ -86,11 +79,18 @@ const PRODUCT_SCREENS_HE = [
         src: '/assets/srl/name_simulator.png'
     },
     {
-        id: 'shabtai',
-        label: 'מפת שבתאי',
-        title: 'מנוע חישוב מפת שבתאי',
-        caption: 'נוסחאות קבליות מורכבות המחושבות בצורה דטרמיניסטית ומוצגות כמפה ויזואלית אינטראקטיבית ונקייה.',
-        src: '/assets/srl/shabtai_preview.png'
+        id: 'sky-state',
+        label: 'מצב השמיים',
+        title: 'דשבורד מצב שמיים בזמן אמת',
+        caption: 'מנוע אסטרונומי מדויק (Swiss Ephemeris) המציג מעלות מדויקות, מעברי מזל ונסיגות לפי מיקום וזמן.',
+        src: '/assets/srl/sky_state.png'
+    },
+    {
+        id: 'knowledge-graph',
+        label: 'רשת הקשרים',
+        title: 'רשת קשרים שמימיים אינטראקטיבית',
+        caption: 'ויזואליזציית נתונים תלת-ממדית מותאמת אישית עם סינון חי בין יסודות, מזלות וקשרים.',
+        src: '/assets/srl/knowledge_graph.png'
     }
 ]
 
