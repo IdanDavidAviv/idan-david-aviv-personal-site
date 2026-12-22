@@ -52,7 +52,7 @@ const PRODUCT_SCREENS_EN = [
         label: 'AI Chat',
         title: 'AI-Powered Chart Analysis Chat',
         caption: 'Users ask questions in natural language and receive grounded insights powered by their own calculated charts.',
-        src: '/assets/srl/ai_chat_real.png'
+        src: '/assets/srl/ai_chat_gate.png'
     }
 ]
 
@@ -90,7 +90,7 @@ const PRODUCT_SCREENS_HE = [
         label: 'צ\'אט AI',
         title: 'צ\'אט ניתוח מפה בעזרת AI',
         caption: 'משתמשים שואלים שאלות בשפה חופשית ומקבלים ניתוח מעוגן ישירות במפות ובנתונים שלהם.',
-        src: '/assets/srl/ai_chat_real.png'
+        src: '/assets/srl/ai_chat_gate.png'
     }
 ]
 
