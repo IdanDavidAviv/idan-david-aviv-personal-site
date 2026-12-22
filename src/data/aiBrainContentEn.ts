@@ -13,7 +13,7 @@ export const aiBrainContentEn = {
   },
 
   hero: {
-    title: 'A Custom AI Brain for Your Business',
+    title: 'Run Your Operations With a',
     subtitle: 'Business AI Brain',
     lead: 'Connect the knowledge, procedures, and systems your business already runs into an AI layer that understands context, analyzes real data, and prepares actions—always under your control and approval.',
     chatHook: {

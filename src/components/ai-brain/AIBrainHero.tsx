@@ -61,7 +61,7 @@ export default function AIBrainHero() {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight sm:leading-tight mb-6"
       >
-        {isEn ? 'A Custom AI Brain for Your Business' : 'מוח AI מותאם אישית לעסק'} <br />
+        {isEn ? 'Run Your Operations With a' : 'מוח AI מותאם אישית לעסק'} <br />
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan via-white to-idan-david-aviv-blue">
           Business AI Brain
         </span>

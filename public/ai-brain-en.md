@@ -1,4 +1,4 @@
-# A Custom AI Brain for Your Business — Business AI Brain
+# Run Your Operations With a — Business AI Brain
 > Architecture & Implementation: Idan David-Aviv | AI Systems Architect & Multi-Agent Engineer
 
 Connect the knowledge, procedures, and systems your business already runs into an AI layer that understands context, analyzes real data, and prepares actions—always under your control and approval.
