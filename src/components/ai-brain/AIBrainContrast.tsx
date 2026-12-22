@@ -426,8 +426,8 @@ export default function AIBrainContrast() {
                     <div
                       className={`absolute -top-1.5 w-3 h-3 rotate-45 ${
                         isBeforeActive
-                          ? 'bg-[#1a0507] border-t border-l border-red-500/40 right-[calc(25%-6px)] lg:right-8'
-                          : 'bg-[#031d24] border-t border-l border-idan-david-aviv-cyan/40 left-[calc(25%-6px)] lg:right-8'
+                          ? `bg-[#1a0507] border-t border-l border-red-500/40 ${isEn ? 'left-[calc(25%-6px)] lg:left-8' : 'right-[calc(25%-6px)] lg:right-8'}`
+                          : `bg-[#031d24] border-t border-l border-idan-david-aviv-cyan/40 ${isEn ? 'right-[calc(25%-6px)] lg:left-8' : 'left-[calc(25%-6px)] lg:right-8'}`
                       }`}
                     />
 

@@ -76,11 +76,11 @@ export default function AIBrainHero() {
       >
         {isEn ? (
           <>
-            Connect the knowledge, procedures, and systems your business already runs <br className="hidden sm:block" />
-            into an AI layer that understands context, analyzes data, and prepares actions
+            Connect your business knowledge, playbooks, and tools <br className="hidden sm:block" />
+            into an AI layer that gets the context, analyzes real data, and preps actions
             <span className="hidden sm:inline"> — </span>
             <br className="sm:hidden" />
-            always under your control and approval.
+            always with your approval.
           </>
         ) : (
           <>
