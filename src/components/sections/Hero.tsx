@@ -39,7 +39,7 @@ export default function Hero() {
               className="text-6xl md:text-[8rem] font-bold tracking-[-0.05em] leading-[0.85] text-white"
             >
               {"Idan David-Aviv".split(' ').map((word, i) => (
-                <span key={i} className={i === 0 ? "text-white" : "text-[#60a5fa] block md:inline"}>
+                <span key={i} className={i === 0 ? "text-white" : "text-idan-david-aviv-blue/50 block md:inline"}>
                   {word}{' '}
                 </span>
               ))}

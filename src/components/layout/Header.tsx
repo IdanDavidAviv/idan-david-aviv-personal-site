@@ -13,6 +13,7 @@ export default function Header() {
     const isSRL = location.pathname.startsWith('/spirit-research-lab')
     return (
         <motion.header
+            dir="ltr"
             initial={{ y: -100 }}
             animate={{ y: 0 }}
             className="fixed top-0 left-0 right-0 z-[500] h-20 flex items-center justify-between px-3 sm:px-6 md:px-12 pointer-events-none bg-gradient-to-b from-[#060913]/90 via-[#060913]/55 to-transparent backdrop-blur-[3px]"
