@@ -11,22 +11,6 @@ import { cn } from '@/lib/utils'
 export default function MainProjects() {
   const projects = [
     {
-      section: "Virgo",
-      text: "AI that speaks to you.\nA custom interface converting your AI into a sovereign vocal collaborator.",
-      status: "Live",
-      route: "/virgo",
-      image: "/assets/virgo/virgo_icon.png",
-      theme: "virgo"
-    },
-    {
-      section: "Virgo DNA",
-      text: "Distributed Network Architecture.\nCore project for AI-stream flow facilitation. Allows you to focus on the idea, while Virgo handles the details.",
-      status: "STABLE-Dev",
-      route: "/virgo-dna",
-      image: "/assets/dna/hero-helix.png",
-      theme: "dna"
-    },
-    {
       section: "Spirit Research Lab",
       text: "Mapping the intersection of biology, neuroscience, and Kabbalistic systems to decode human intuition.",
       status: "Live",
