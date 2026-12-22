@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
     ArrowRight,
@@ -7,11 +7,59 @@ import {
     ChevronRight,
     CreditCard,
     Database,
+    ExternalLink,
     Server,
     ShieldCheck,
     Sparkles
 } from 'lucide-react'
 import Section from '@/components/ui/Section'
+import { cn } from '@/lib/utils'
+
+const PRODUCT_SCREENS = [
+    {
+        id: 'astrology',
+        label: 'Astrology',
+        title: 'Western Birth Chart Engine',
+        caption: 'High-precision planetary degrees, houses, and aspects computed live with Swiss Ephemeris.',
+        src: '/assets/srl/astrology_preview.png'
+    },
+    {
+        id: 'numerology',
+        label: 'Numerology',
+        title: 'Structured Numerology Analysis',
+        caption: 'Deterministic calculations turned into a clear, readable personal research interface.',
+        src: '/assets/srl/numerology_preview.png'
+    },
+    {
+        id: 'shabtai',
+        label: 'Kabbalah',
+        title: 'Kabbalistic Name & Light Model',
+        caption: 'Complex traditional formulas translated into clean, interactive visual breakdowns.',
+        src: '/assets/srl/shabtai_preview.png'
+    },
+    {
+        id: 'saved-maps',
+        label: 'Saved Maps',
+        title: 'Personal Research Database (RLS)',
+        caption: 'Authenticated user accounts storing saved profiles securely with database-level isolation.',
+        src: '/assets/srl/saved_maps_showcase.png'
+    },
+    {
+        id: 'compare',
+        label: 'Compare',
+        title: 'Multi-Profile Comparison Engine',
+        caption: 'Relational querying and side-by-side analytical views across saved user records.',
+        src: '/assets/srl/compare_showcase.png'
+    }
+]
+
+const PROOF_PILLARS = [
+    'Swiss Ephemeris Engine',
+    '3 Calculation Systems',
+    'Supabase RLS Isolation',
+    'Credit-Based AI Analysis',
+    'Bilingual RTL / LTR'
+]
 
 const CAPABILITIES = [
     {
@@ -37,7 +85,7 @@ const CAPABILITIES = [
         tag: 'Monetization',
         icon: CreditCard,
         description:
-            'Subscriptions, one-time payments, checkout flows, and commercial access gates engineered cleanly for real revenue and simple management.',
+            'Subscriptions, credit balances, one-time payments, and commercial access gates engineered cleanly for real revenue and simple management.',
         accent: 'text-gold-300',
         border: 'hover:border-gold-400/40'
     },
@@ -73,8 +121,8 @@ const CAPABILITIES = [
 const SYSTEM_FLOW = [
     { step: '01', label: 'User & Entry', detail: 'Fast, clear interface' },
     { step: '02', label: 'Auth & Access', detail: 'Identity & permissions' },
-    { step: '03', label: 'Billing & Backend', detail: 'Payments & API logic' },
-    { step: '04', label: 'Data at Scale', detail: 'Structured storage' },
+    { step: '03', label: 'Billing & Backend', detail: 'Credits, payments & APIs' },
+    { step: '04', label: 'Data at Scale', detail: 'Structured RLS storage' },
     { step: '05', label: 'AI Experience', detail: 'Value for end users' }
 ]
 
@@ -95,150 +143,239 @@ const TECH_CLUSTER = [
 
 /**
  * Spirit Research Lab Showcase Page
- * Framed as a live production case study demonstrating end-to-end custom platform capabilities.
+ * Live production case study demonstrating end-to-end custom platform capabilities.
  */
 export default function SpiritResearchLabShowcase() {
+    const [activeScreenId, setActiveScreenId] = useState(PRODUCT_SCREENS[0].id)
+    const activeScreen = PRODUCT_SCREENS.find((s) => s.id === activeScreenId) ?? PRODUCT_SCREENS[0]
+
     useEffect(() => {
         document.title = 'Spirit Research Lab — Live Platform Case Study | Idan David-Aviv'
     }, [])
 
     return (
-        <main className="min-h-screen w-full bg-spirit-themed pt-24 pb-20 px-4 md:px-8 lg:px-12 flex flex-col items-center">
-            <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="w-full max-w-7xl mystical-bg rounded-[2.5rem] overflow-hidden border border-white/10 shadow-[0_0_100px_rgba(0,0,0,0.6)] relative"
-            >
-                {/* Internal Glow Accents */}
-                <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-40">
-                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-600/20 blur-[120px] rounded-full" />
-                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-gold-600/10 blur-[120px] rounded-full" />
-                </div>
+        <main className="min-h-screen w-full bg-spirit-themed pt-20 sm:pt-24 pb-16 sm:pb-20 px-0 sm:px-6 md:px-8 lg:px-12 flex flex-col items-center">
+            <div className="w-full max-w-7xl mystical-bg rounded-none sm:rounded-[2.5rem] overflow-hidden border-y sm:border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.6)] relative">
+                {/* Subtle static radial wash for depth (compositor-clean, zero flicker) */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background:
+                            'radial-gradient(ellipse 70% 40% at 50% 0%, rgba(124, 58, 237, 0.22), transparent 70%), radial-gradient(ellipse 60% 35% at 50% 100%, rgba(217, 119, 6, 0.14), transparent 70%)'
+                    }}
+                />
 
                 {/* 1. Hero — Live Product Case Study */}
                 <Section
                     id="showcase-hero"
                     fullWidth
-                    className="relative min-h-[calc(100vh-7rem)] flex flex-col items-center justify-center py-8 md:py-12 px-6"
+                    className="relative flex flex-col items-center justify-center pt-10 pb-10 sm:py-14 px-5 sm:px-6"
                 >
-                    <div className="relative z-10 text-center space-y-6 md:space-y-7 max-w-4xl">
-                        <motion.div
-                            initial={{ opacity: 0, y: 24 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.1 }}
-                            className="flex flex-col items-center space-y-4 md:space-y-5"
-                        >
-                            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-gold-500/10 border border-gold-400/30 text-[11px] font-mono uppercase tracking-[0.2em] text-gold-300">
+                    <div
+                        className="relative z-10 text-center space-y-5 sm:space-y-6 max-w-4xl rounded-3xl px-4 py-6 sm:px-8 sm:py-8"
+                        style={{
+                            background: 'radial-gradient(ellipse at center, rgba(16, 6, 32, 0.78) 0%, rgba(16, 6, 32, 0.35) 65%, transparent 100%)'
+                        }}
+                    >
+                        <div className="flex flex-col items-center space-y-3.5 sm:space-y-4">
+                            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/35 text-[11px] font-mono uppercase tracking-[0.2em] text-gold-300">
                                 Live Case Study · Custom Platform
                             </span>
-                            <motion.img
-                                initial={{ scale: 0.85, rotate: -6 }}
-                                animate={{ scale: 1, rotate: 0 }}
-                                transition={{ duration: 1.2, type: 'spring', bounce: 0.35 }}
+                            <img
                                 src="/assets/flask-only-no-bg.png"
                                 alt="Spirit Research Lab Flask"
-                                className="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow-[0_0_50px_rgba(255,215,0,0.45)]"
+                                className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_0_32px_rgba(255,215,0,0.4)]"
                             />
-                            <div className="space-y-3">
+                            <div className="space-y-2.5">
                                 <img
                                     src="/assets/spirit-research-lab-fulltext-no-bg.png"
                                     alt="Spirit Research Lab"
-                                    className="h-12 md:h-20 lg:h-22 object-contain opacity-95 drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] mx-auto"
+                                    className="h-11 sm:h-16 md:h-20 object-contain opacity-95 mx-auto"
                                 />
-                                <div className="h-1 w-24 bg-gold-500/40 mx-auto rounded-full blur-[1px]" />
+                                <div className="h-0.5 w-20 bg-gold-500/50 mx-auto rounded-full" />
                             </div>
-                        </motion.div>
+                        </div>
 
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.45, duration: 0.9 }}
-                            className="space-y-4"
-                        >
-                            <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white/95 font-rubik">
+                        <div className="space-y-3">
+                            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white font-rubik leading-tight">
                                 Built to Prove What a <span className="text-idan-david-aviv-gold">Custom Platform</span> Can Do.
                             </h1>
-                            <p className="text-base md:text-xl text-mystic-200 font-light leading-relaxed max-w-3xl mx-auto">
-                                Spirit Research Lab is a live, standalone system for astrological, numerological, and Kabbalistic personal research—and a practical example of the end-to-end web platforms I architect and build for businesses.
-                            </p>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.75, duration: 0.7 }}
-                            className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 pt-2"
-                        >
-                            <motion.a
-                                href="https://spirit-research-lab.com/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                whileHover={{
-                                    scale: 1.04,
-                                    backgroundColor: '#f5a623',
-                                    boxShadow: '0 20px 40px rgba(224, 128, 0, 0.3)'
-                                }}
-                                whileTap={{ scale: 0.98 }}
-                                transition={{ type: 'spring', stiffness: 400, damping: 14 }}
-                                className="w-full sm:w-auto bg-[#e08000] text-[#1e1b4b] px-9 py-4 rounded-[1.5rem] font-bold text-base md:text-lg shadow-[0_4px_20px_rgba(224,128,0,0.3)] flex items-center justify-center cursor-pointer select-none"
-                                aria-label="Go see Spirit Research Lab"
-                            >
-                                Go see the lab
-                            </motion.a>
-                            <Link
-                                to="/#contact"
-                                className="w-full sm:w-auto px-8 py-4 rounded-[1.5rem] border border-white/20 bg-white/[0.05] hover:bg-white/[0.1] hover:border-gold-400/40 text-white/90 font-semibold text-base md:text-lg transition-all flex items-center justify-center gap-2 backdrop-blur-md"
-                            >
-                                Build something similar
-                                <ChevronRight className="w-5 h-5" />
-                            </Link>
-                        </motion.div>
-                    </div>
-                </Section>
-
-                {/* 2. Six End-to-End Capabilities (Symmetric 3x2 / 2x3 / 1-col) */}
-                <Section
-                    id="capabilities"
-                    className="py-20 md:py-28 px-6 border-t border-white/5 bg-gradient-to-b from-transparent to-mystic-500/[0.05]"
-                >
-                    <div className="max-w-6xl mx-auto space-y-14">
-                        <div className="text-center space-y-4 max-w-3xl mx-auto">
-                            <h2 className="text-xs md:text-sm uppercase tracking-[0.35em] text-gold-400 font-bold">
-                                Services Demonstrated Here
-                            </h2>
-                            <h3 className="text-3xl md:text-5xl font-bold text-white/95 font-rubik">
-                                Take the Full Platform—or Just What You Need.
-                            </h3>
-                            <p className="text-mystic-300 text-base md:text-lg font-light leading-relaxed">
-                                Every layer powering Spirit Research Lab is available as a service for your own website or business platform—either built together from zero or integrated cleanly into what you already run.
+                            <p className="text-sm sm:text-base md:text-xl text-mystic-100/90 font-light leading-relaxed max-w-3xl mx-auto">
+                                Spirit Research Lab is a live, standalone system for astrological, numerological, and Kabbalistic personal research—and a practical example of the end-to-end platforms I architect and build for businesses.
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1">
+                            <a
+                                href="https://spirit-research-lab.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-full sm:w-auto bg-[#e08000] hover:bg-[#f5a623] text-[#1e1b4b] px-8 py-3.5 rounded-[1.25rem] font-bold text-base shadow-[0_6px_24px_rgba(224,128,0,0.3)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                                aria-label="Go see Spirit Research Lab"
+                            >
+                                Go see the lab
+                                <ExternalLink className="w-4 h-4" />
+                            </a>
+                            <Link
+                                to="/#contact"
+                                className="w-full sm:w-auto px-7 py-3.5 rounded-[1.25rem] border border-white/25 bg-[#160a2a]/85 hover:bg-[#231042] hover:border-gold-400/50 text-white font-semibold text-base transition-all flex items-center justify-center gap-2"
+                            >
+                                Build something similar
+                                <ChevronRight className="w-4 h-4" />
+                            </Link>
+                        </div>
+
+                        {/* Proof Pillars */}
+                        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+                            {PROOF_PILLARS.map((pillar) => (
+                                <span
+                                    key={pillar}
+                                    className="px-3 py-1 rounded-full bg-[#120624]/85 border border-white/10 text-[10px] sm:text-[11px] font-mono text-mystic-200 tracking-wide"
+                                >
+                                    {pillar}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </Section>
+
+                {/* 2. Interactive Real Product Preview Showcase */}
+                <Section
+                    id="product-preview"
+                    className="py-12 sm:py-16 px-4 sm:px-6 border-t border-white/10 bg-[#0d041a]/65"
+                >
+                    <div className="max-w-5xl mx-auto space-y-6">
+                        <div className="text-center space-y-2 max-w-2xl mx-auto">
+                            <h2 className="text-xs uppercase tracking-[0.3em] text-gold-400 font-bold">
+                                Inside the Live Product
+                            </h2>
+                            <h3 className="text-2xl sm:text-3xl font-bold text-white font-rubik">
+                                Real Screens From the Running Platform.
+                            </h3>
+                        </div>
+
+                        {/* Switcher Tabs */}
+                        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto hide-scrollbar pb-1 px-1">
+                            {PRODUCT_SCREENS.map((screen) => {
+                                const isActive = screen.id === activeScreenId
+                                return (
+                                    <button
+                                        key={screen.id}
+                                        type="button"
+                                        onClick={() => setActiveScreenId(screen.id)}
+                                        className={cn(
+                                            'px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all border cursor-pointer shrink-0',
+                                            isActive
+                                                ? 'bg-gold-500/20 border-gold-400/70 text-gold-200 shadow-[0_0_20px_-6px_rgba(251,191,36,0.5)]'
+                                                : 'bg-[#160a2a]/85 border-white/10 text-white/65 hover:text-white hover:border-white/25'
+                                        )}
+                                    >
+                                        {screen.label}
+                                    </button>
+                                )
+                            })}
+                        </div>
+
+                        {/* Browser Frame Preview */}
+                        <div className="rounded-2xl sm:rounded-3xl border border-white/15 bg-[#0a0414] overflow-hidden shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+                            {/* Top Window Bar */}
+                            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#120722]">
+                                <div className="flex items-center gap-1.5">
+                                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400/70" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/70" />
+                                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
+                                </div>
+                                <span className="text-[11px] font-mono text-white/45 truncate px-2">
+                                    spirit-research-lab.com · {activeScreen.title}
+                                </span>
+                                <a
+                                    href="https://spirit-research-lab.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Open live Spirit Research Lab"
+                                    className="text-gold-300/80 hover:text-gold-200 transition-colors"
+                                >
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                </a>
+                            </div>
+
+                            {/* Screenshot Canvas */}
+                            <div className="relative aspect-[16/10] w-full bg-[#090312] overflow-hidden">
+                                <AnimatePresence mode="wait">
+                                    <motion.img
+                                        key={activeScreen.id}
+                                        src={activeScreen.src}
+                                        alt={activeScreen.title}
+                                        initial={{ opacity: 0, scale: 1.01 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ duration: 0.25 }}
+                                        className="w-full h-full object-contain bg-[#090312]"
+                                    />
+                                </AnimatePresence>
+                            </div>
+
+                            {/* Caption Strip */}
+                            <div className="px-5 py-3.5 border-t border-white/10 bg-[#120722] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-left">
+                                <div>
+                                    <p className="text-sm font-semibold text-white">{activeScreen.title}</p>
+                                    <p className="text-xs sm:text-sm text-mystic-200/80 font-light">{activeScreen.caption}</p>
+                                </div>
+                                <a
+                                    href="https://spirit-research-lab.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-xs font-mono text-gold-300 hover:text-gold-200 whitespace-nowrap inline-flex items-center gap-1"
+                                >
+                                    Open live app
+                                    <ExternalLink className="w-3 h-3" />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </Section>
+
+                {/* 3. Six End-to-End Capabilities (Symmetric 3x2 / 2x3 / 1-col) */}
+                <Section
+                    id="capabilities"
+                    className="py-16 sm:py-24 px-5 sm:px-6 border-t border-white/10 bg-[#0d041a]/55"
+                >
+                    <div className="max-w-6xl mx-auto space-y-12">
+                        <div className="text-center space-y-3 max-w-3xl mx-auto">
+                            <h2 className="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold-400 font-bold">
+                                Services Demonstrated Here
+                            </h2>
+                            <h3 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white font-rubik">
+                                Take the Full Platform—or Just What You Need.
+                            </h3>
+                            <p className="text-mystic-200/85 text-sm sm:text-base md:text-lg font-light leading-relaxed">
+                                Every layer powering Spirit Research Lab is available as a service for your own website or business platform—built together from zero or integrated cleanly into what you already run.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                             {CAPABILITIES.map((cap, index) => (
                                 <motion.div
                                     key={cap.title}
-                                    initial={{ opacity: 0, y: 18 }}
+                                    initial={{ opacity: 0, y: 14 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 'some' }}
-                                    transition={{ duration: 0.45, delay: index * 0.05 }}
-                                    whileHover={{ y: -4 }}
-                                    className={`glass-card p-7 md:p-8 group border-white/10 ${cap.border} transition-all duration-300 flex flex-col justify-between space-y-5`}
+                                    transition={{ duration: 0.35, delay: index * 0.04 }}
+                                    className={`glass-card p-6 sm:p-7 group ${cap.border} transition-colors duration-200 flex flex-col justify-between space-y-4`}
                                 >
                                     <div className="flex items-center justify-between">
-                                        <div className="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center group-hover:bg-white/[0.09] transition-colors">
-                                            <cap.icon className={`w-6 h-6 ${cap.accent}`} />
+                                        <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                                            <cap.icon className={`w-5 h-5 ${cap.accent}`} />
                                         </div>
-                                        <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-mystic-400">
+                                        <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-mystic-300/80">
                                             {cap.tag}
                                         </span>
                                     </div>
-                                    <div className="space-y-2.5 text-left">
-                                        <h4 className="text-xl font-bold text-white/95 leading-snug">
+                                    <div className="space-y-2 text-left">
+                                        <h4 className="text-lg sm:text-xl font-bold text-white leading-snug">
                                             {cap.title}
                                         </h4>
-                                        <p className="text-mystic-300/90 text-sm md:text-[15px] font-light leading-relaxed">
+                                        <p className="text-mystic-200/85 text-sm font-light leading-relaxed">
                                             {cap.description}
                                         </p>
                                     </div>
@@ -248,14 +385,14 @@ export default function SpiritResearchLabShowcase() {
                     </div>
                 </Section>
 
-                {/* 3. How the System Connects (Clean Flow) */}
-                <Section id="architecture-flow" className="py-16 md:py-24 px-6 border-t border-white/5 bg-white/[0.01]">
-                    <div className="max-w-6xl mx-auto space-y-12">
-                        <div className="text-center space-y-3 max-w-2xl mx-auto">
-                            <h2 className="text-xs md:text-sm uppercase tracking-[0.35em] text-mystic-400 font-bold">
+                {/* 4. How the System Connects (Clean Flow) */}
+                <Section id="architecture-flow" className="py-14 sm:py-20 px-5 sm:px-6 border-t border-white/10 bg-[#0d041a]/45">
+                    <div className="max-w-6xl mx-auto space-y-10">
+                        <div className="text-center space-y-2 max-w-2xl mx-auto">
+                            <h2 className="text-xs sm:text-sm uppercase tracking-[0.35em] text-mystic-300 font-bold">
                                 How It Works Together
                             </h2>
-                            <h3 className="text-2xl md:text-4xl font-bold text-white/95 font-rubik">
+                            <h3 className="text-2xl sm:text-4xl font-bold text-white font-rubik">
                                 One Coherent Pipeline, Start to Finish.
                             </h3>
                         </div>
@@ -263,19 +400,19 @@ export default function SpiritResearchLabShowcase() {
                         <div className="flex flex-col lg:flex-row items-stretch justify-between gap-3 lg:gap-2">
                             {SYSTEM_FLOW.map((item, idx) => (
                                 <div key={item.step} className="flex flex-col lg:flex-row items-center flex-1 gap-3 lg:gap-2">
-                                    <div className="w-full rounded-2xl border border-white/10 bg-[#140826]/70 backdrop-blur-md px-5 py-5 text-center space-y-1.5 flex flex-col justify-center min-h-[104px]">
-                                        <span className="text-[11px] font-mono text-gold-400/90 tracking-widest">
+                                    <div className="w-full rounded-2xl border border-white/10 bg-[#160a2a]/90 px-5 py-5 text-center space-y-1 flex flex-col justify-center min-h-[98px]">
+                                        <span className="text-[11px] font-mono text-gold-400 tracking-widest">
                                             {item.step}
                                         </span>
-                                        <p className="text-sm md:text-base font-semibold text-white/95">
+                                        <p className="text-sm sm:text-base font-semibold text-white">
                                             {item.label}
                                         </p>
-                                        <p className="text-xs text-mystic-300/80 font-light">
+                                        <p className="text-xs text-mystic-200/80 font-light">
                                             {item.detail}
                                         </p>
                                     </div>
                                     {idx < SYSTEM_FLOW.length - 1 && (
-                                        <ArrowRight className="w-4 h-4 text-gold-400/70 shrink-0 rotate-90 lg:rotate-0" aria-hidden="true" />
+                                        <ArrowRight className="w-4 h-4 text-gold-400/80 shrink-0 rotate-90 lg:rotate-0" aria-hidden="true" />
                                     )}
                                 </div>
                             ))}
@@ -283,19 +420,19 @@ export default function SpiritResearchLabShowcase() {
                     </div>
                 </Section>
 
-                {/* 4. Compact Unified Tech Logo Cluster */}
-                <Section id="tech-stack" className="py-16 md:py-20 px-6 border-t border-white/5">
-                    <div className="max-w-4xl mx-auto space-y-8 text-center">
-                        <div className="space-y-2">
-                            <h2 className="text-xs uppercase tracking-[0.35em] text-mystic-400 font-bold">
+                {/* 5. Compact Unified Tech Logo Cluster (Asymmetrical flex-wrap kept as requested) */}
+                <Section id="tech-stack" className="py-14 sm:py-18 px-5 sm:px-6 border-t border-white/10 bg-[#0d041a]/55">
+                    <div className="max-w-4xl mx-auto space-y-7 text-center">
+                        <div className="space-y-1.5">
+                            <h2 className="text-xs uppercase tracking-[0.35em] text-mystic-300 font-bold">
                                 Under the Hood
                             </h2>
-                            <p className="text-sm md:text-base text-mystic-300/90 font-light">
-                                Reliable, production-tested technologies powering the live system.
+                            <p className="text-sm sm:text-base text-mystic-200/85 font-light">
+                                Production-tested technologies powering the live system.
                             </p>
                         </div>
 
-                        <div className="glass-card px-6 py-7 md:px-10 md:py-8 border-white/10 flex flex-wrap items-center justify-center gap-6 md:gap-8">
+                        <div className="glass-card px-6 py-7 sm:px-10 sm:py-8 flex flex-wrap items-center justify-center gap-6 sm:gap-8">
                             {TECH_CLUSTER.map((tech) => (
                                 <a
                                     key={tech.name}
@@ -306,14 +443,14 @@ export default function SpiritResearchLabShowcase() {
                                     title={tech.name}
                                     className="group flex flex-col items-center gap-2 transition-transform hover:scale-110"
                                 >
-                                    <div className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center">
+                                    <div className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center">
                                         <img
                                             src={tech.logo}
                                             alt={tech.name}
-                                            className="w-full h-full object-contain opacity-70 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-300"
+                                            className="w-full h-full object-contain opacity-75 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-200"
                                         />
                                     </div>
-                                    <span className="text-[10px] font-mono text-white/45 group-hover:text-gold-300 transition-colors">
+                                    <span className="text-[10px] font-mono text-white/55 group-hover:text-gold-300 transition-colors">
                                         {tech.name}
                                     </span>
                                 </a>
@@ -322,68 +459,43 @@ export default function SpiritResearchLabShowcase() {
                     </div>
                 </Section>
 
-                {/* 5. Design Synthesis & CTA */}
-                <Section id="cta" className="py-20 md:py-28 px-6 text-center relative overflow-hidden border-t border-white/5">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gold-600/5 blur-[120px] rounded-full pointer-events-none" />
-                    <div className="max-w-4xl mx-auto space-y-10 relative z-10">
-                        <h3 className="text-4xl md:text-6xl font-black text-white/95 leading-tight">
+                {/* 6. Unified First-Person Closing CTA */}
+                <Section id="cta" className="py-16 sm:py-24 px-5 sm:px-6 text-center border-t border-white/10 bg-[#0d041a]/70">
+                    <div className="max-w-3xl mx-auto space-y-7">
+                        <h3 className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight">
                             From 0 to Production <br /> <span className="text-gold-400">At your own pace.</span>
                         </h3>
-                        <p className="text-lg md:text-2xl text-mystic-300 font-light max-w-2xl mx-auto leading-relaxed">
-                            Whether you need a complete custom platform or a single capability plugged into an existing website, let&apos;s map out the cleanest path forward.
+                        <p className="text-base sm:text-xl text-mystic-200/90 font-light max-w-2xl mx-auto leading-relaxed">
+                            Whether you need a complete custom platform built from the ground up or a single capability plugged into an existing website, I architect it cleanly around your real business goals—so you can launch fast and stay in control.
                         </p>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 'some' }}
-                            className="glass-card p-8 md:p-12 border-gold-500/20 bg-gradient-to-br from-gold-500/[0.02] to-transparent overflow-hidden relative"
-                        >
-                            <div className="absolute top-0 left-0 w-1 h-full bg-gold-500/20" />
-                            <div className="space-y-6 text-left max-w-2xl">
-                                <h4 className="text-xs md:text-sm uppercase tracking-[0.3em] text-gold-500 font-bold">
-                                    The Design Synthesis
-                                </h4>
-                                <h5 className="text-2xl md:text-3xl font-bold text-white/90 leading-snug">
-                                    Bridging the gap between <span className="text-gold-300 italic">Myth</span> and <span className="text-gold-300 italic">Method</span>.
-                                </h5>
-                                <p className="text-mystic-300/90 leading-relaxed font-light text-base md:text-lg">
-                                    My approach is rooted in <strong className="font-semibold text-white/95">Structural Immersion</strong>. We don&apos;t just build interfaces; we architect environments. By fusing high-fidelity Glassmorphism with RTL-first Hebrew compliance and strictly governed Type systems, we create digital spaces that feel alive, stable, and deeply purposeful.
-                                </p>
-                                <div className="flex flex-wrap gap-3 pt-2">
-                                    <div className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 text-[10px] text-mystic-300 uppercase tracking-widest font-bold">
-                                        RTL-Safe Design
-                                    </div>
-                                    <div className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 text-[10px] text-mystic-300 uppercase tracking-widest font-bold">
-                                        Modular Architecture
-                                    </div>
-                                    <div className="px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 text-[10px] text-mystic-300 uppercase tracking-widest font-bold">
-                                        AI-Ready Systems
-                                    </div>
-                                </div>
-                            </div>
-                            <img
-                                src="/assets/flask-only-no-bg.png"
-                                alt=""
-                                className="absolute -bottom-10 -right-10 w-48 h-48 object-contain opacity-[0.03] rotate-12 pointer-events-none"
-                            />
-                        </motion.div>
+                        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                            <span className="px-3.5 py-1.5 rounded-full bg-[#160a2a]/90 border border-white/10 text-[10px] sm:text-xs text-mystic-200 uppercase tracking-widest font-semibold">
+                                RTL-Safe Design
+                            </span>
+                            <span className="px-3.5 py-1.5 rounded-full bg-[#160a2a]/90 border border-white/10 text-[10px] sm:text-xs text-mystic-200 uppercase tracking-widest font-semibold">
+                                Modular Architecture
+                            </span>
+                            <span className="px-3.5 py-1.5 rounded-full bg-[#160a2a]/90 border border-white/10 text-[10px] sm:text-xs text-mystic-200 uppercase tracking-widest font-semibold">
+                                AI-Ready Systems
+                            </span>
+                        </div>
 
-                        <Link
-                            to="/#contact"
-                            className="amber-glass premium-glow px-9 sm:px-14 py-4 sm:py-5 rounded-full text-gold-50 font-black text-lg sm:text-2xl shadow-[0_0_50px_rgba(217,119,6,0.3)] transition-all inline-flex items-center whitespace-nowrap group cursor-pointer"
-                        >
-                            Contact for Calibration
-                            <ChevronRight className="inline-block ml-2 sm:ml-3 group-hover:translate-x-1 transition-transform" />
-                        </Link>
-                        <p className="text-mystic-400 uppercase tracking-widest text-xs font-bold pt-2">
-                            Available for Custom Platforms, Modular Upgrades &amp; Architect-as-a-Service
+                        <div className="pt-2">
+                            <Link
+                                to="/#contact"
+                                className="amber-glass px-9 sm:px-12 py-4 rounded-full text-gold-50 font-black text-lg sm:text-xl shadow-[0_0_36px_rgba(217,119,6,0.28)] transition-transform hover:scale-[1.03] inline-flex items-center whitespace-nowrap group cursor-pointer"
+                            >
+                                Let&apos;s map your platform
+                                <ChevronRight className="inline-block ml-2 group-hover:translate-x-1 transition-transform" />
+                            </Link>
+                        </div>
+                        <p className="text-mystic-300/80 uppercase tracking-widest text-[11px] font-semibold">
+                            Available for Custom Platforms, Modular Upgrades &amp; Strategic Architecture
                         </p>
                     </div>
                 </Section>
-
-                <div className="h-1 w-2/3 mx-auto bg-gradient-to-r from-transparent via-gold-500/30 to-transparent blur-sm rounded-full absolute bottom-8 left-1/2 -translate-x-1/2" />
-            </motion.div>
+            </div>
         </main>
     )
 }
