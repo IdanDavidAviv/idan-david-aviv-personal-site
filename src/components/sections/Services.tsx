@@ -30,9 +30,9 @@ const ACCENT_STYLES: Record<ServiceAccent, {
         link: 'text-white/90 hover:text-white',
     },
     gold: {
-        cardBorder: 'border-white/10 hover:border-idan-david-aviv-gold/50 hover:shadow-[0_0_36px_-12px_rgba(251,191,36,0.22)]',
-        iconBox: 'bg-white/5 group-hover:bg-idan-david-aviv-gold/15',
-        badge: 'bg-idan-david-aviv-gold/10 text-idan-david-aviv-gold border-idan-david-aviv-gold/30',
+        cardBorder: 'border-idan-david-aviv-gold/35 hover:border-idan-david-aviv-gold/70 hover:shadow-[0_0_40px_-10px_rgba(251,191,36,0.28)]',
+        iconBox: 'bg-idan-david-aviv-gold/10 group-hover:bg-idan-david-aviv-gold/20',
+        badge: 'bg-idan-david-aviv-gold/10 text-idan-david-aviv-gold border-idan-david-aviv-gold/35',
         titleHover: 'group-hover:text-idan-david-aviv-gold',
         link: 'text-idan-david-aviv-gold hover:text-white',
     },
