@@ -60,30 +60,44 @@ export default function WorldOfInterests() {
                     <button
                         onClick={() => setIsOpen(!isOpen)}
                         className={cn(
-                            "w-full flex items-center justify-between p-6 md:p-8 cursor-pointer hover:bg-white/[0.04] transition-colors",
+                            "w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 md:p-8 cursor-pointer hover:bg-white/[0.04] transition-colors text-left",
                             isOpen && "bg-white/[0.04]"
                         )}
                     >
-                        <div className="flex items-center gap-4">
-                            <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                                <Brain className="w-6 h-6 text-white/80" />
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-4 w-full">
+                            <div className="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-3 rounded-xl bg-white/5 border border-white/10 shrink-0">
+                                        <Brain className="w-6 h-6 text-white/80" />
+                                    </div>
+                                    <h3 className="sm:hidden text-xl font-medium text-white/90">
+                                        Sources of inspiration
+                                    </h3>
+                                </div>
+                                <motion.div
+                                    animate={{ rotate: isOpen ? 180 : 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="p-2 sm:hidden shrink-0"
+                                >
+                                    <ChevronDown className="w-6 h-6 text-white/40" />
+                                </motion.div>
                             </div>
-                            <div className="text-left">
-                                <h3 className="text-xl md:text-2xl font-medium text-white/90">
+                            <div className="text-left w-full">
+                                <h3 className="hidden sm:block text-xl md:text-2xl font-medium text-white/90">
                                     Sources of inspiration
                                 </h3>
                                 <p className="text-white/50 text-sm md:text-base font-light mt-1 leading-relaxed">
-                                    On my journey, I&apos;ve collected a wide range of interests—from artificial intelligence to the depths of human consciousness. <br />
-                                    I love seeing how these seemingly different worlds connect in unexpected ways to help make sense of the bigger picture.
-                                    <br />
-                                    I invite you to explore the fields that inspire me. Maybe you&apos;ll find something that sparks your curiosity too.
+                                    On my journey, I&apos;ve collected a wide range of interests—from artificial intelligence to the depths of human consciousness. <br className="hidden sm:inline" />
+                                    {' '}I love seeing how these seemingly different worlds connect in unexpected ways to help make sense of the bigger picture.
+                                    <br className="hidden sm:inline" />
+                                    {' '}I invite you to explore the fields that inspire me. Maybe you&apos;ll find something that sparks your curiosity too.
                                 </p>
                             </div>
                         </div>
                         <motion.div
                             animate={{ rotate: isOpen ? 180 : 0 }}
                             transition={{ duration: 0.3 }}
-                            className="p-2"
+                            className="p-2 hidden sm:block shrink-0"
                         >
                             <ChevronDown className="w-6 h-6 text-white/40" />
                         </motion.div>

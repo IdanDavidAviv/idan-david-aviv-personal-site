@@ -137,7 +137,7 @@ export default function AIBrainHero() {
         className="relative max-w-4xl mx-auto rounded-3xl border border-white/15 bg-[#050510]/85 backdrop-blur-2xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_40px_rgba(44,179,241,0.15)] overflow-hidden text-start"
       >
         {/* Window Top Bar */}
-        <div className="flex flex-row items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-white/10 bg-white/[0.02]">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2 px-3.5 sm:px-5 py-3 sm:py-3.5 border-b border-white/10 bg-white/[0.02]">
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-xs sm:text-sm font-semibold text-white/90">
               סוכן AI עם מוח עסקי
@@ -145,32 +145,32 @@ export default function AIBrainHero() {
           </div>
 
           {/* Scenario Switcher Tabs */}
-          <div className="flex items-center gap-1 sm:gap-1.5 p-0.5 sm:p-1 rounded-xl bg-white/[0.04] border border-white/10 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 p-0.5 sm:p-1 rounded-xl bg-white/[0.04] border border-white/10 w-full sm:w-auto overflow-x-auto hide-scrollbar">
             <button
               onClick={() => setActiveScenario('status')}
               className={cn(
-                "px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all duration-200 whitespace-nowrap",
+                "flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all duration-200 whitespace-nowrap",
                 activeScenario === 'status'
                   ? "bg-idan-david-aviv-blue text-white shadow-md shadow-idan-david-aviv-blue/40"
                   : "text-white/60 hover:text-white hover:bg-white/5"
               )}
             >
               <span>תרחיש 1</span>
-              <span className={activeScenario === 'status' ? 'inline' : 'hidden sm:inline'}>
+              <span className="hidden sm:inline">
                 : תמונת מצב תפעולית
               </span>
             </button>
             <button
               onClick={() => setActiveScenario('meeting')}
               className={cn(
-                "px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all duration-200 whitespace-nowrap",
+                "flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-all duration-200 whitespace-nowrap",
                 activeScenario === 'meeting'
                   ? "bg-idan-david-aviv-blue text-white shadow-md shadow-idan-david-aviv-blue/40"
                   : "text-white/60 hover:text-white hover:bg-white/5"
               )}
             >
               <span>תרחיש 2</span>
-              <span className={activeScenario === 'meeting' ? 'inline' : 'hidden sm:inline'}>
+              <span className="hidden sm:inline">
                 : הכנה לפגישה
               </span>
             </button>
