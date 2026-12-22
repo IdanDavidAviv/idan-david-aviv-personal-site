@@ -126,7 +126,7 @@ export default function About() {
                 ארכיטקט מערכות AI, מהנדס תוכנה בכיר וחוקר מוח עם רקע אקדמי משולש מאוניברסיטת תל אביב — תואר שני במדעי המוח (MSc, מכון סגול) ושני תארי BSc בהנדסה ביו-רפואית ובביולוגיה בדגש מדעי המוח, ועמית הוראה בפקולטה להנדסה.
               </p>
               <p>
-                עם 5–7 שנות ניסיון הנדסי מצטבר בתעשייה ובאקדמיה ולמעלה מ-8 שנות הוראה והכשרה של מאות מהנדסים, אני מתמחה בתכנון והטמעה של מערכות AI ריבוניות, רשתות סוכנים אוטונומיים ופלטפורמות ווב מותאמות אישית.
+                עם 5–7 שנות ניסיון הנדסי מצטבר בתעשייה ובאקדמיה, 3 שנים בעולם יזמות ה-AI, ולמעלה מ-8 שנות הוראה והכשרה של מאות מהנדסים, אני מתמחה בתכנון והטמעה של מערכות AI ריבוניות, רשתות סוכנים אוטונומיים ופלטפורמות ווב מותאמות אישית.
               </p>
               <p>
                 הפילוסופיה שמובילה את העבודה שלי פשוטה: <strong className="text-white font-medium">לעזור ל-AI להבין בדיוק מה נדרש ממנו — כדי שהוא יתמקד בלעזור לאדם, במקום שהאדם יתמקד בלעזור לו.</strong>
@@ -175,7 +175,7 @@ export default function About() {
             // Fallback content while loading json
             <>
               <p className="text-white/80">Hi, I&apos;m Idan. I&apos;m driven by a genuine curiosity about the fundamental nature of things - whether that&apos;s a complex AI architecture, the neuroscience of the human brain, the human experience, or just any interesting conversation. I love learning and sharing my knowledge and experiences.</p>
-              <p className="text-white/80">I have a deep love for complexity, and an even bigger love for untangling it. Whether I&apos;m working on a system architecture or helping someone navigate challenges, I love finding the elegant solution to every situation.</p>
+              <p className="text-white/80">I have a deep love for complexity, and an even bigger love for untangling it. With 3 years in AI entrepreneurship alongside my engineering and neuroscience background, whether I&apos;m working on a system architecture or helping someone navigate challenges, I love finding the elegant solution to every situation.</p>
               <p className="text-base text-white/60 italic">
                 I really believe in meeting people exactly where they are. If something you see here sparks a thought, or if you just want to chat about a weird idea, I&apos;d love to connect. I make an effort to ensure every interaction is a good one, so please don&apos;t hesitate to reach out.
               </p>

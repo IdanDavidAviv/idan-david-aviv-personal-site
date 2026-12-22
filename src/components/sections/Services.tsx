@@ -87,7 +87,7 @@ const SERVICES: ServiceItem[] = [
 
 const SERVICES_HE: ServiceItem[] = [
     {
-        title: "מוח AI לעסק (Business AI Brain)",
+        title: "מוח AI לעסק",
         badge: "ארכיטקטורת דגל",
         description: "תשתית AI ריבונית לעסק המחברת קבצים, CRM וידע צוותי למנוע הסקה ייעודי המבוסס על נתוני אמת ובאישור שלכם.",
         icon: <BrainCircuit className="w-6 h-6 text-white -scale-x-100" />,
