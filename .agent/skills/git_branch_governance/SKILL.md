@@ -16,6 +16,7 @@ This skill defines the authoritative, standardized branch governance for **`idan
 * **Transient Feature Branches (Spike Exception)**: Dedicated feature branches (e.g. `feature/spike-...`) are optional and reserved exclusively for high-risk, experimental spikes that might be discarded.
 * **Zero Branch Deletion for `dev`**: Unlike transient feature branches, the `dev` branch is **strictly permanent and must NEVER be deleted** either locally or remotely.
 * **Strict Direct Push Ban on `master`**: Direct pushes to `master` (`git push origin master`) are **strictly prohibited**. All code deployments to production MUST flow through Pull Requests.
+* **GRADED_DUAL_SYNC & Privacy Wall (`ZERO_FOREIGN_GIT_ADD`)**: `.ruth/` is strictly excluded from Git (`git ls-files .ruth/` MUST remain `0` files) and synced exclusively via RuthHub CAS. Never run `git add .ruth/` or commit local secrets/vaults. Never run `git push --force` or `git reset --hard`.
 
 ---
 

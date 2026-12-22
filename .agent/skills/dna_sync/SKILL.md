@@ -1,9 +1,12 @@
 ---
 name: dna_sync
-description: Protocol for synchronizing the Virgo DNA temporal ledger. Enforces the Audit → Sync → Verify pipeline using the Archaeology Engine.
+description: "[LEGACY / FROZEN] Protocol for synchronizing the Virgo DNA temporal ledger. Frozen while Virgo DNA operates as a hidden internal management and development layer."
 ---
 
-# DNA Sync Skill (Virgo DNA Edition)
+# DNA Sync Skill (Virgo DNA Edition) — [LEGACY / FROZEN]
+
+> [!WARNING]
+> **STATUS: FROZEN / LEGACY.** Virgo DNA is currently hidden as an internal management and development layer and is NOT actively synced on the personal site. Do not run `dna:sync` or `dna:fresh` unless explicitly reactivated by Idan.
 
 ## Context
 The Virgo DNA visualization is powered by a **Temporal Ledger** (`src/visualizations/dna-history-backfill-v*.json`). This ledger records every "epoch" (commit) that modifies the Knowledge Base or `GEMINI.md`.

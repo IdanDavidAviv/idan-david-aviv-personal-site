@@ -19,7 +19,7 @@
 
 ## 2. Language & Presentation Standard (`RUTH.md §1.3`)
 
-- **Clean Engineering & Commercial Language Only:** All code, documentation, UI copy, PR descriptions, and agent reports in this repository must use clear, precise engineering and business terminology.
+- **Public-Facing Engineering & Commercial Language:** All public-facing outputs (website UI copy, `llms.txt`/`about.md`, client-facing interfaces, and public PR descriptions) must use clear, precise engineering and business terminology. Internal/esoteric concepts may reside in private repository context files (`.ruth/`, `.agent/skills/`) for internal alignment, and must never be exposed externally without explicit approval from Idan.
 - **Hebrew RTL Ergonomics:** Maintain accurate RTL layout, responsive behavior across viewports without horizontal overflow, zero console errors, and zero FOUC on initial load.
 
 ---

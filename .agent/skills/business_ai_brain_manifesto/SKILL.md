@@ -1,6 +1,6 @@
 ---
 name: business_ai_brain_manifesto
-description: The definitive Source of Truth for the "Why", 4 architectural layers, conversion UX, and copywriting behind the Business AI Brain offering (/services).
+description: The definitive Source of Truth for the "Why", 4 architectural layers, conversion UX, and copywriting behind the Business AI Brain offering (/ai-brain).
 ---
 
 # Business AI Brain Manifesto & Architecture
@@ -43,7 +43,7 @@ references/
   * שפה ויזואלית: Dark Core (`#050510`), Glassmorphism, אפס איורי רובוטים מצועצעים, תאימות RTL מלאה.
 
 ### 3. [03_services_sections_spec.md](references/03_services_sections_spec.md)
-* **תפקיד:** ה-Blueprint המעשי למימוש הקוד של [`ServicesPage.tsx`](file:///c:/Users/Idan4/Desktop/idan-david-aviv-personal-site/src/pages/ServicesPage.tsx):
+* **תפקיד:** ה-Blueprint המעשי למימוש הקוד של [`AIBrainPage.tsx`](file:///c:/Users/Idan4/Desktop/idan-david-aviv-personal-site/src/pages/AIBrainPage.tsx) (נתיב `/ai-brain`):
   * מפרט מילה במילה בעברית של כל 6 המקטעים:
     1. Hero Section + הדמיית צ'אט (2 תרחישים + תגובת כפתור + פס תאימות סוכנים).
     2. כרטיסי הניגוד (3 כרטיסי Split: לפני ➔ אחרי).
@@ -76,7 +76,7 @@ references/
 
 | משימת הסוכן | המסמך שאליו יש לגשת |
 |---|---|
-| כתיבת קוד / רכיבי UI / תיקוני סטיילינג ל-`/services` | [`references/03_services_sections_spec.md`](references/03_services_sections_spec.md) |
+| כתיבת קוד / רכיבי UI / תיקוני סטיילינג ל-`/ai-brain` | [`references/03_services_sections_spec.md`](references/03_services_sections_spec.md) |
 | הוספת עמודי נחיתה חדשים / עיצוב רכיבי המרה | [`references/02_effective_landing_page_visual_ux.md`](references/02_effective_landing_page_visual_ux.md) |
 | יצירת תוכן שיווקי, כתיבת Case Studies, ניסוח CTAs | [`references/01_business_ai_brain_services_manifesto.md`](references/01_business_ai_brain_services_manifesto.md) + [`manifesto_router`](../manifesto_router/SKILL.md) |
 | יישור קו נרטיבי של כלל האתר | קריאת מסמך זה (`SKILL.md`) + [`idan_core_blueprint`](../idan_core_blueprint/SKILL.md) |
