@@ -3,25 +3,31 @@ import { Link } from 'react-router-dom'
 import Section from '@/components/ui/Section'
 import GlassCard from '@/components/ui/GlassCard'
 import { cn } from '@/lib/utils'
+import { useSiteLang } from '@/contexts/AIBrainLangContext'
 
 /**
  * WorkGrid Section - Displays ranked experience and projects.
  * Powered by high-integrity Zod-validated data.
  */
 export default function MainProjects() {
+  const { isHe } = useSiteLang()
   const projects = [
     {
       section: "Business AI Brain",
-      text: "Sovereign AI layer connecting your business knowledge, playbooks, and tools — grounded in real data under your full approval.",
-      status: "Flagship",
+      text: isHe
+        ? "שכבת AI ריבונית המחברת את הידע, הנהלים והמערכות של העסק — מבוססת נתוני אמת ובשליטה ובאישור מלא שלכם."
+        : "Sovereign AI layer connecting your business knowledge, playbooks, and tools — grounded in real data under your full approval.",
+      status: isHe ? "מוצר דגל" : "Flagship",
       route: "/ai-brain",
       image: "/assets/ai-brain/hero-brain.png",
       theme: "ai-brain"
     },
     {
       section: "Spirit Research Lab",
-      text: "Live custom platform case study — large-scale data, user auth, billing, backend services, and AI built end-to-end.",
-      status: "Live",
+      text: isHe
+        ? "Case Study חי לפלטפורמה מותאמת אישית — אחסון נתוני עתק, משתמשים והרשאות, סליקה, תשתיות Backend ו-AI מקצה לקצה."
+        : "Live custom platform case study — large-scale data, user auth, billing, backend services, and AI built end-to-end.",
+      status: isHe ? "חי" : "Live",
       route: "/spirit-research-lab",
       image: "/assets/flask-only-no-bg.png",
       theme: "srl"
@@ -76,9 +82,13 @@ export default function MainProjects() {
   return (
     <Section id="work" className="space-y-12">
       <div className="space-y-4">
-        <h2 className="text-3xl font-bold text-gradient inline-block">Main Projects</h2>
+        <h2 className="text-3xl font-bold text-gradient inline-block">
+          {isHe ? 'פרויקטים מובילים' : 'Main Projects'}
+        </h2>
         <p className="text-white/60 text-lg max-w-2xl font-light leading-relaxed">
-          High-integrity systems built to facilitate flow, eliminate cognitive drag, and bridge the gap between human intuition and machine capability.
+          {isHe
+            ? 'מערכות אמינות ונקיות שנבנו כדי לאפשר זרימה, להסיר חיכוך קוגניטיבי ולחבר בין אינטואיציה אנושית ליכולת חישובית.'
+            : 'High-integrity systems built to facilitate flow, eliminate cognitive drag, and bridge the gap between human intuition and machine capability.'}
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

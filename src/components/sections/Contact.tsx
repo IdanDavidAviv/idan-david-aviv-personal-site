@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Calendar, Mail, MessageCircle, ArrowRight, Check } from 'lucide-react'
+import { Calendar, Mail, MessageCircle, ArrowRight, ArrowLeft, Check } from 'lucide-react'
 import Section from '@/components/ui/Section'
 import { cn } from '@/lib/utils'
+import { useSiteLang } from '@/contexts/AIBrainLangContext'
 
 const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg
@@ -20,7 +21,9 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
  * Centers on the high-integrity 15-minute Discovery Call funnel.
  */
 export default function Contact() {
+  const { isHe } = useSiteLang()
   const [copied, setCopied] = useState(false)
+  const ArrowIcon = isHe ? ArrowLeft : ArrowRight
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -38,7 +41,7 @@ export default function Contact() {
       isCopy: false,
     },
     {
-      name: copied ? 'Copied!' : 'Email',
+      name: copied ? (isHe ? 'הועתק!' : 'Copied!') : (isHe ? 'אימייל' : 'Email'),
       icon: copied ? <Check className="w-4 h-4" /> : <Mail className="w-4 h-4" />,
       action: handleCopyEmail,
       color: 'hover:text-idan-david-aviv-blue',
@@ -64,9 +67,9 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-bold text-white tracking-tight"
           >
-            Stay Relevant in the present<br />
+            {isHe ? 'להישאר רלוונטיים בהווה' : 'Stay Relevant in the present'}<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue">
-              Get Ready for the Future
+              {isHe ? 'ולהיות מוכנים לעתיד' : 'Get Ready for the Future'}
             </span>
           </motion.h2>
           <motion.p
@@ -75,11 +78,23 @@ export default function Contact() {
             transition={{ delay: 0.1 }}
             className="text-white/60 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed"
           >
-            Whether you&apos;re looking to deploy a <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">Business AI Brain</span>, <br className="hidden md:block" />
-            architect <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">autonomous multi-agent systems</span>, <br className="hidden md:block" />
-            integrate AI with your <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">core infrastructure</span>, <br className="hidden md:block" />
-            or seek <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">strategic technical advisory</span> for your roadmap, <br className="hidden md:block" />
-            reach out and <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan via-idan-david-aviv-blue via-[40%] to-idan-david-aviv-gold to-[65%] font-medium inline-block">let&apos;s build:</span>
+            {isHe ? (
+              <>
+                בין אם אתם רוצים להטמיע <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">מוח AI לעסק</span>, <br className="hidden md:block" />
+                לתכנן <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">מערכות סוכנים אוטונומיים</span>, <br className="hidden md:block" />
+                לחבר AI ל<span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">תשתיות הליבה שלכם</span>, <br className="hidden md:block" />
+                או לקבל <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">ייעוץ טכנולוגי אסטרטגי</span> — <br className="hidden md:block" />
+                דברו איתי ו<span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan via-idan-david-aviv-blue via-[40%] to-idan-david-aviv-gold to-[65%] font-medium inline-block">בואו נבנה:</span>
+              </>
+            ) : (
+              <>
+                Whether you&apos;re looking to deploy a <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">Business AI Brain</span>, <br className="hidden md:block" />
+                architect <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">autonomous multi-agent systems</span>, <br className="hidden md:block" />
+                integrate AI with your <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">core infrastructure</span>, <br className="hidden md:block" />
+                or seek <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan to-idan-david-aviv-blue font-medium inline-block">strategic technical advisory</span> for your roadmap, <br className="hidden md:block" />
+                reach out and <span className="text-transparent bg-clip-text bg-gradient-to-r from-idan-david-aviv-cyan via-idan-david-aviv-blue via-[40%] to-idan-david-aviv-gold to-[65%] font-medium inline-block">let&apos;s build:</span>
+              </>
+            )}
           </motion.p>
         </div>
 
@@ -120,7 +135,7 @@ export default function Contact() {
         >
           <div className="h-[1px] w-12 bg-white/10" />
           <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-white/40">
-            Already matched?
+            {isHe ? 'כבר מתאימים?' : 'Already matched?'}
           </span>
         </motion.div>
 
@@ -144,19 +159,19 @@ export default function Contact() {
               <div className="p-5 rounded-2xl bg-gradient-to-br from-idan-david-aviv-cyan/10 to-idan-david-aviv-blue/10 border border-white/5">
                 <Calendar className="w-8 h-8 text-white/90" />
               </div>
-              <div className="text-left space-y-1">
+              <div className="text-start space-y-1">
                 <h3 className="text-2xl font-medium text-white/90 tracking-wide">
-                  Introduction Call
+                  {isHe ? 'שיחת היכרות' : 'Introduction Call'}
                 </h3>
                 <p className="text-white/50 text-sm font-light">
-                  A focused container to explore collaboration opportunities.
+                  {isHe ? 'שיחה ממוקדת לבחינת הזדמנויות לשיתוף פעולה.' : 'A focused container to explore collaboration opportunities.'}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white/80 font-medium text-sm group-hover:bg-white/10 transition-colors shrink-0">
-              Schedule Now
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              {isHe ? 'לקביעת שיחה' : 'Schedule Now'}
+              <ArrowIcon className={`w-4 h-4 transition-transform ${isHe ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
             </div>
           </a>
         </motion.div>

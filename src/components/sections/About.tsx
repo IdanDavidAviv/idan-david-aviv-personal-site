@@ -3,6 +3,7 @@ import Section from '@/components/ui/Section'
 import GlassCard from '@/components/ui/GlassCard'
 import { motion } from 'framer-motion'
 import { Play, Pause, RotateCcw } from 'lucide-react'
+import { useSiteLang } from '@/contexts/AIBrainLangContext'
 
 // Define the type for the timestamp data
 type WordTimestamp = {
@@ -15,6 +16,7 @@ type WordTimestamp = {
  * About Section - Narrative and summary with interactive audio.
  */
 export default function About() {
+  const { isHe } = useSiteLang();
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [audioData, setAudioData] = useState<WordTimestamp[]>([]);
@@ -92,9 +94,9 @@ export default function About() {
         viewport={{ once: true }}
       >
         <div className="flex items-center gap-6 mb-12">
-          <h2 className="text-3xl font-bold text-gradient m-0">About</h2>
+          <h2 className="text-3xl font-bold text-gradient m-0">{isHe ? 'אודות' : 'About'}</h2>
           
-          {audioData.length > 0 && (
+          {!isHe && audioData.length > 0 && (
             <div className="flex items-center gap-3">
               <button 
                 onClick={togglePlay} 
@@ -118,6 +120,20 @@ export default function About() {
         />
 
         <GlassCard className="max-w-3xl leading-relaxed text-lg relative">
+          {isHe ? (
+            <div className="space-y-5 text-white/80 font-light text-base sm:text-lg leading-relaxed text-start">
+              <p>
+                ארכיטקט מערכות AI, מהנדס תוכנה בכיר וחוקר מוח עם רקע אקדמי משולש מאוניברסיטת תל אביב — תואר שני במדעי המוח (MSc, מכון סגול) ושני תארי BSc בהנדסה ביו-רפואית ובביולוגיה בדגש מדעי המוח, ועמית הוראה בפקולטה להנדסה.
+              </p>
+              <p>
+                עם 5–7 שנות ניסיון הנדסי מצטבר בתעשייה ובאקדמיה ולמעלה מ-8 שנות הוראה והכשרה של מאות מהנדסים, אני מתמחה בתכנון והטמעה של מערכות AI ריבוניות, רשתות סוכנים אוטונומיים ופלטפורמות ווב מותאמות אישית.
+              </p>
+              <p>
+                הפילוסופיה שמובילה את העבודה שלי פשוטה: <strong className="text-white font-medium">לעזור ל-AI להבין בדיוק מה נדרש ממנו — כדי שהוא יתמקד בלעזור לאדם, במקום שהאדם יתמקד בלעזור לו.</strong>
+              </p>
+            </div>
+          ) : (
+            <>
           {audioData.length > 0 && (
             <button 
               onClick={handleRestart} 
@@ -163,6 +179,8 @@ export default function About() {
               <p className="text-base text-white/60 italic">
                 I really believe in meeting people exactly where they are. If something you see here sparks a thought, or if you just want to chat about a weird idea, I&apos;d love to connect. I make an effort to ensure every interaction is a good one, so please don&apos;t hesitate to reach out.
               </p>
+            </>
+          )}
             </>
           )}
         </GlassCard>

@@ -1,12 +1,14 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import Section from '@/components/ui/Section'
+import { useSiteLang } from '@/contexts/AIBrainLangContext'
 
 /**
  * Hero Section - The entry point of the personal site.
  * Using Premium visual tokens and high-integrity data.
  */
 export default function Hero() {
+  const { isHe } = useSiteLang()
 
   return (
     <Section
@@ -38,20 +40,29 @@ export default function Hero() {
               transition={{ delay: 0.2, duration: 1 }}
               className="text-6xl md:text-[8rem] font-bold tracking-[-0.05em] leading-[0.85] text-white"
             >
-              {"Idan David-Aviv".split(' ').map((word, i) => (
-                <span key={i} className={i === 0 ? "text-white" : "text-idan-david-aviv-blue/50 block md:inline"}>
-                  {word}{' '}
-                </span>
-              ))}
+              {isHe ? (
+                <>
+                  <span className="text-white">עידן </span>
+                  <span className="text-idan-david-aviv-blue/50 block md:inline">דוד אביב</span>
+                </>
+              ) : (
+                "Idan David-Aviv".split(' ').map((word, i) => (
+                  <span key={i} className={i === 0 ? "text-white" : "text-idan-david-aviv-blue/50 block md:inline"}>
+                    {word}{' '}
+                  </span>
+                ))
+              )}
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
-              className="text-lg md:text-2xl text-idan-david-aviv-blue font-light tracking-[0.4em] uppercase"
+              className={`text-lg md:text-2xl text-idan-david-aviv-blue font-light ${isHe ? 'tracking-wide' : 'tracking-[0.4em] uppercase'}`}
             >
-              AI Architect · Neuro-Inspired Engineer · Mentor
+              {isHe
+                ? 'ארכיטקט AI · מהנדס בהשראת מדעי המוח · מנטור'
+                : 'AI Architect · Neuro-Inspired Engineer · Mentor'}
             </motion.p>
           </div>
 
@@ -62,11 +73,18 @@ export default function Hero() {
             className="max-w-3xl mx-auto space-y-8 md:space-y-16 text-center"
           >
             <div className="text-lg md:text-xl text-white/70 font-light leading-relaxed tracking-tight space-y-3 md:space-y-2 max-w-sm md:max-w-none mx-auto text-balance">
-              {[
-                "Architecting AI for Human Centered Interactions",
-                "Building sovereign and autonomous AI systems",
-                "Designing tools that support flow and self-expression"
-              ].map((part, i) => (
+              {(isHe
+                ? [
+                    'מתכנן מערכות AI סביב אינטראקציה אנושית טבעית',
+                    'בונה מערכות סוכנים אוטונומיות וריבוניות לעסקים',
+                    'מעצב כלים שתומכים בזרימה, בהירות וביטוי עצמי',
+                  ]
+                : [
+                    'Architecting AI for Human Centered Interactions',
+                    'Building sovereign and autonomous AI systems',
+                    'Designing tools that support flow and self-expression',
+                  ]
+              ).map((part, i) => (
                 <span key={i} className="block">
                   {part}
                 </span>
@@ -97,13 +115,15 @@ export default function Hero() {
           to="/#contact"
           className="px-8 py-4 rounded-2xl bg-gradient-to-r from-idan-david-aviv-cyan/10 to-idan-david-aviv-blue/10 border border-idan-david-aviv-blue/30 hover:bg-white/5 hover:border-idan-david-aviv-blue/50 text-white font-medium tracking-wide flex items-center justify-center gap-3 transition-all duration-500 group backdrop-blur-md shadow-[0_0_20px_-5px_rgba(59,130,246,0.2)] hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.4)]"
         >
-          Start a Conversation
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5 group-hover:translate-x-1 transition-transform">
+          {isHe ? 'בואו נדבר' : 'Start a Conversation'}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className={`w-5 h-5 transition-transform ${isHe ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`}>
             <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
           </svg>
         </Link>
 
-        <span className="text-white/30 text-xs font-light tracking-widest uppercase block my-2 sm:my-0">Looking for a standard CV?</span>
+        <span className="text-white/30 text-xs font-light tracking-widest uppercase block my-2 sm:my-0">
+          {isHe ? 'מחפשים קורות חיים?' : 'Looking for a standard CV?'}
+        </span>
 
         <a
           href="https://www.linkedin.com/in/idandavidaviv/"
