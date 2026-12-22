@@ -48,11 +48,11 @@ const PRODUCT_SCREENS_EN = [
         src: '/assets/srl/saved_maps_showcase.png'
     },
     {
-        id: 'compare',
-        label: 'Compare',
-        title: 'Multi-Profile Comparison Engine',
-        caption: 'Relational querying and side-by-side analytical views across saved user records.',
-        src: '/assets/srl/compare_showcase.png'
+        id: 'ai-chat',
+        label: 'AI Chat',
+        title: 'AI-Powered Chart Analysis Chat',
+        caption: 'Users ask questions in natural language and receive grounded insights powered by their own calculated charts.',
+        src: '/assets/srl/ai_chat_gate.png'
     }
 ]
 
@@ -86,11 +86,11 @@ const PRODUCT_SCREENS_HE = [
         src: '/assets/srl/saved_maps_showcase.png'
     },
     {
-        id: 'compare',
-        label: 'השוואת מפות',
-        title: 'מנוע השוואה בין פרופילים',
-        caption: 'שאילתות רלציוניות ותצוגת השוואה צד-אל-צד בין רשומות שמורות של המשתמש.',
-        src: '/assets/srl/compare_showcase.png'
+        id: 'ai-chat',
+        label: 'צ\'אט AI',
+        title: 'צ\'אט ניתוח מפה בעזרת AI',
+        caption: 'משתמשים שואלים שאלות בשפה חופשית ומקבלים ניתוח מעוגן ישירות במפות ובנתונים שלהם.',
+        src: '/assets/srl/ai_chat_gate.png'
     }
 ]
 
