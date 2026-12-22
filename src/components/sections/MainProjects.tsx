@@ -11,6 +11,14 @@ import { cn } from '@/lib/utils'
 export default function MainProjects() {
   const projects = [
     {
+      section: "Business AI Brain",
+      text: "Sovereign AI layer connecting your business knowledge, playbooks, and tools — grounded in real data under your full approval.",
+      status: "Flagship",
+      route: "/ai-brain",
+      image: "/assets/ai-brain/hero-brain.png",
+      theme: "virgo"
+    },
+    {
       section: "Spirit Research Lab",
       text: "Live custom platform case study — large-scale data, user auth, billing, backend services, and AI built end-to-end.",
       status: "Live",
