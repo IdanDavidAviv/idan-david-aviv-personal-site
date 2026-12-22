@@ -17,17 +17,23 @@ import { AIBrainLangProvider, useAIBrainLang } from '@/contexts/AIBrainLangConte
 function ScrollManager() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { isEn } = useAIBrainLang();
+  const { isHe, hasExplicitChoice, setLang } = useAIBrainLang();
 
   useEffect(() => {
-    const isAIBrainRoute = location.pathname.startsWith('/ai-brain');
-    const isHebrew = isAIBrainRoute && !isEn;
-    document.documentElement.lang = isHebrew ? 'he' : 'en';
-    document.documentElement.dir = isHebrew ? 'rtl' : 'ltr';
-    if (location.pathname === '/') {
-      document.title = 'Idan David-Aviv — AI Architect & Multi-Agent Systems';
+    if (!hasExplicitChoice) {
+      const routeDefault = location.pathname.startsWith('/ai-brain') ? 'he' : 'en';
+      document.documentElement.lang = routeDefault;
+      document.documentElement.dir = routeDefault === 'he' ? 'rtl' : 'ltr';
+    } else {
+      document.documentElement.lang = isHe ? 'he' : 'en';
+      document.documentElement.dir = isHe ? 'rtl' : 'ltr';
     }
-  }, [location.pathname, isEn]);
+    if (location.pathname === '/') {
+      document.title = isHe
+        ? 'עידן דוד אביב — ארכיטקט AI ומערכות סוכנים'
+        : 'Idan David-Aviv — AI Architect & Multi-Agent Systems';
+    }
+  }, [location.pathname, isHe, hasExplicitChoice, setLang]);
 
   useEffect(() => {
     // If we just digested a hash, don't trigger a scroll event (prevents bounce to top)

@@ -83,40 +83,38 @@ export default function Header() {
                 )}
             </nav>
 
-            {isAIBrain && (
-                <div
-                    role="group"
-                    aria-label="Language switcher"
-                    className="pointer-events-auto shrink-0 inline-flex items-center p-0.5 rounded-full border border-white/20 bg-[#070a14]/80 backdrop-blur-md shadow-[0_0_16px_rgba(0,0,0,0.45)]"
+            <div
+                role="group"
+                aria-label="Language switcher"
+                className="pointer-events-auto shrink-0 inline-flex items-center p-0.5 rounded-full border border-white/20 bg-[#070a14]/80 backdrop-blur-md shadow-[0_0_16px_rgba(0,0,0,0.45)]"
+            >
+                <button
+                    type="button"
+                    onClick={() => setLang('he')}
+                    aria-pressed={lang === 'he'}
+                    className={cn(
+                        "px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer",
+                        lang === 'he'
+                            ? "bg-white/20 text-white shadow-sm"
+                            : "text-white/55 hover:text-white"
+                    )}
                 >
-                    <button
-                        type="button"
-                        onClick={() => setLang('he')}
-                        aria-pressed={lang === 'he'}
-                        className={cn(
-                            "px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer",
-                            lang === 'he'
-                                ? "bg-white/20 text-white shadow-sm"
-                                : "text-white/55 hover:text-white"
-                        )}
-                    >
-                        HE
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setLang('en')}
-                        aria-pressed={lang === 'en'}
-                        className={cn(
-                            "px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer",
-                            lang === 'en'
-                                ? "bg-white/20 text-white shadow-sm"
-                                : "text-white/55 hover:text-white"
-                        )}
-                    >
-                        EN
-                    </button>
-                </div>
-            )}
+                    HE
+                </button>
+                <button
+                    type="button"
+                    onClick={() => setLang('en')}
+                    aria-pressed={lang === 'en'}
+                    className={cn(
+                        "px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer",
+                        lang === 'en'
+                            ? "bg-white/20 text-white shadow-sm"
+                            : "text-white/55 hover:text-white"
+                    )}
+                >
+                    EN
+                </button>
+            </div>
         </motion.header>
     )
 }
