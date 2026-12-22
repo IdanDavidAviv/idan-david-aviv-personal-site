@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { BrainCircuit, Bot, Layers, Compass, ArrowUpRight } from 'lucide-react'
 import Section from '@/components/ui/Section'
+import { useSiteLang } from '@/contexts/AIBrainLangContext'
 
 type ServiceAccent = 'white' | 'gold' | 'purple' | 'blue'
 
@@ -84,7 +85,42 @@ const SERVICES: ServiceItem[] = [
     }
 ]
 
+const SERVICES_HE: ServiceItem[] = [
+    {
+        title: "מוח AI לעסק",
+        badge: "ארכיטקטורת דגל",
+        description: "תשתית AI ריבונית לעסק המחברת קבצים, CRM וידע צוותי למנוע הסקה ייעודי המבוסס על נתוני אמת ובאישור שלכם.",
+        icon: <BrainCircuit className="w-6 h-6 text-white -scale-x-100" />,
+        accent: "white",
+        link: "/ai-brain",
+        linkText: "לעמוד Business AI Brain",
+    },
+    {
+        title: "סוכני AI אוטונומיים",
+        description: "תכנון והטמעה של תהליכי מולטי-סוכנים ומערכות רקע חכמות שמבצעות משימות רב-שלביות מורכבות במינימום התערבות ידנית.",
+        icon: <Bot className="w-6 h-6 text-idan-david-aviv-gold" />,
+        accent: "gold",
+    },
+    {
+        title: "ארכיטקטורת AI ואינטגרציית מערכות",
+        description: "חיבור מעשי ומאובטח של מודלי AI ופלטפורמות מותאמות אישית למערכות הקיימות שלכם — CRM, APIs, בסיסי נתונים ותשתיות ענן.",
+        icon: <Layers className="w-6 h-6 text-purple-300" />,
+        accent: "purple",
+        link: "/spirit-research-lab",
+        linkText: "ל-Case Study החי של פלטפורמה מלאה",
+    },
+    {
+        title: "ייעוץ AI אסטרטגי",
+        description: "ליווי טכנולוגי ישיר 1 על 1 ליזמים, מנכ\"לים ומנהלים טכנולוגיים. ממפים צווארי בקבוק, מנקים רעש ובונים מפת דרכים ברורה.",
+        icon: <Compass className="w-6 h-6 text-[#60a5fa]" />,
+        accent: "blue",
+    }
+]
+
 export default function Services() {
+    const { isHe } = useSiteLang()
+    const items = isHe ? SERVICES_HE : SERVICES
+
     return (
         <Section id="services" className="pb-16 md:pb-24">
             <div className="text-center mb-16 pt-12 md:pt-16 px-4">
@@ -93,9 +129,13 @@ export default function Services() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.1 }}
-                    className="text-4xl md:text-6xl font-bold text-white mb-6 uppercase tracking-tighter"
+                    className={`text-4xl md:text-6xl font-bold text-white mb-6 ${isHe ? 'tracking-tight' : 'uppercase tracking-tighter'}`}
                 >
-                    Services <span className="text-idan-david-aviv-gold">I Offer</span>
+                    {isHe ? (
+                        <>שירותים <span className="text-idan-david-aviv-gold">שאני מציע</span></>
+                    ) : (
+                        <>Services <span className="text-idan-david-aviv-gold">I Offer</span></>
+                    )}
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
@@ -104,12 +144,14 @@ export default function Services() {
                     transition={{ delay: 0.2 }}
                     className="max-w-2xl mx-auto text-idan-david-aviv-gold/60 text-lg md:text-xl font-light"
                 >
-                    Sovereign AI systems, agentic architectures, and strategic technical consulting.
+                    {isHe
+                        ? 'מערכות AI ריבוניות, ארכיטקטורות סוכנים וייעוץ טכנולוגי אסטרטגי.'
+                        : 'Sovereign AI systems, agentic architectures, and strategic technical consulting.'}
                 </motion.p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto px-4 md:px-8">
-                {SERVICES.map((service, index) => (
+                {items.map((service, index) => (
                     <ServiceCard key={index} {...service} index={index} />
                 ))}
             </div>

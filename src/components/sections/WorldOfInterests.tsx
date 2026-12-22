@@ -3,6 +3,37 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, Brain, Dna, Sparkles, Activity } from 'lucide-react'
 import Section from '@/components/ui/Section'
 import { cn } from '@/lib/utils'
+import { useSiteLang } from '@/contexts/AIBrainLangContext'
+
+const KNOWLEDGE_STRUCTURE_HE = [
+    {
+        title: "הליבה הביולוגית וההתנהגותית",
+        supTitle: "המקור",
+        icon: Activity,
+        color: "text-idan-david-aviv-blue",
+        bg: "bg-idan-david-aviv-blue/10",
+        border: "border-idan-david-aviv-blue/20",
+        items: ["טבע ואנשים", "מדעי הטבע", "המוח האנושי והחוויה האנושית"]
+    },
+    {
+        title: "הליבה המבנית והמערכתית",
+        supTitle: "המבנה",
+        icon: Dna,
+        color: "text-idan-david-aviv-cyan",
+        bg: "bg-idan-david-aviv-cyan/10",
+        border: "border-idan-david-aviv-cyan/20",
+        items: ["בינה מלאכותית (AI)", "מדעי הנתונים, למידת מכונה ולמידה עמוקה", "ארכיטקטורת תוכנה ומערכות", "מדעים מדויקים והנדסה"]
+    },
+    {
+        title: "ליבת ההקשר והמחקר האישי",
+        supTitle: "ההקשר",
+        icon: Sparkles,
+        color: "text-idan-david-aviv-purple",
+        bg: "bg-idan-david-aviv-purple/10",
+        border: "border-idan-david-aviv-purple/20",
+        items: ["עבודה רגשית ואינטואיציה", "קבלה קלאסית ומעשית", "אסטרולוגיה ונומרולוגיה"]
+    }
+]
 
 const KNOWLEDGE_STRUCTURE = [
     {
@@ -49,7 +80,9 @@ const KNOWLEDGE_STRUCTURE = [
 ]
 
 export default function WorldOfInterests() {
+    const { isHe } = useSiteLang();
     const [isOpen, setIsOpen] = useState(false);
+    const structure = isHe ? KNOWLEDGE_STRUCTURE_HE : KNOWLEDGE_STRUCTURE;
 
     return (
         <Section id="world-of-interests" className="pb-16 px-6">
@@ -71,7 +104,7 @@ export default function WorldOfInterests() {
                                         <Brain className="w-6 h-6 text-white/80" />
                                     </div>
                                     <h3 className="sm:hidden text-xl font-medium text-white/90">
-                                        Sources of inspiration
+                                        {isHe ? 'מקורות השראה' : 'Sources of inspiration'}
                                     </h3>
                                 </div>
                                 <motion.div
@@ -82,15 +115,26 @@ export default function WorldOfInterests() {
                                     <ChevronDown className="w-6 h-6 text-white/40" />
                                 </motion.div>
                             </div>
-                            <div className="text-left w-full">
+                            <div className="text-start w-full">
                                 <h3 className="hidden sm:block text-xl md:text-2xl font-medium text-white/90">
-                                    Sources of inspiration
+                                    {isHe ? 'מקורות השראה' : 'Sources of inspiration'}
                                 </h3>
                                 <p className="text-white/50 text-sm md:text-base font-light mt-1 leading-relaxed">
-                                    On my journey, I&apos;ve collected a wide range of interests—from artificial intelligence to the depths of human consciousness. <br className="hidden sm:inline" />
-                                    {' '}I love seeing how these seemingly different worlds connect in unexpected ways to help make sense of the bigger picture.
-                                    <br className="hidden sm:inline" />
-                                    {' '}I invite you to explore the fields that inspire me. Maybe you&apos;ll find something that sparks your curiosity too.
+                                    {isHe ? (
+                                        <>
+                                            לאורך הדרך אספתי מגוון רחב של תחומי עניין — מבינה מלאכותית והנדסה ועד עומקי התודעה האנושית. <br className="hidden sm:inline" />
+                                            {' '}אני אוהב לראות איך העולמות השונים האלה מתחברים בצורות מפתיעות ועוזרים להבין את התמונה הגדולה.
+                                            <br className="hidden sm:inline" />
+                                            {' '}מוזמנים להציץ בתחומים שמעוררים בי השראה — אולי תמצאו משהו שידליק גם את הסקרנות שלכם.
+                                        </>
+                                    ) : (
+                                        <>
+                                            On my journey, I&apos;ve collected a wide range of interests—from artificial intelligence to the depths of human consciousness. <br className="hidden sm:inline" />
+                                            {' '}I love seeing how these seemingly different worlds connect in unexpected ways to help make sense of the bigger picture.
+                                            <br className="hidden sm:inline" />
+                                            {' '}I invite you to explore the fields that inspire me. Maybe you&apos;ll find something that sparks your curiosity too.
+                                        </>
+                                    )}
                                 </p>
                             </div>
                         </div>
@@ -114,7 +158,7 @@ export default function WorldOfInterests() {
                             >
                                 <div className="p-6 md:p-8 pt-0 mt-4">
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-                                        {KNOWLEDGE_STRUCTURE.map((group, idx) => (
+                                        {structure.map((group, idx) => (
                                             <div key={idx} className="flex flex-col space-y-4">
                                                 {/* Group Header */}
                                                 <div className="flex flex-col space-y-3 mb-2">

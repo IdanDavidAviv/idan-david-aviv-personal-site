@@ -1,50 +1,64 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
 
-export type AIBrainLang = 'he' | 'en'
+export type SiteLang = 'he' | 'en'
+export type AIBrainLang = SiteLang
 
-interface AIBrainLangContextValue {
-  lang: AIBrainLang
-  setLang: (lang: AIBrainLang) => void
+interface SiteLangContextValue {
+  lang: SiteLang
+  hasExplicitChoice: boolean
+  setLang: (lang: SiteLang) => void
   toggleLang: () => void
   isEn: boolean
+  isHe: boolean
 }
 
-const STORAGE_KEY = 'ai-brain-lang'
+const STORAGE_KEY = 'site-lang'
 
-const AIBrainLangContext = createContext<AIBrainLangContextValue>({
-  lang: 'he',
+const SiteLangContext = createContext<SiteLangContextValue>({
+  lang: 'en',
+  hasExplicitChoice: false,
   setLang: () => {},
   toggleLang: () => {},
-  isEn: false,
+  isEn: true,
+  isHe: false,
 })
 
-export function AIBrainLangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<AIBrainLang>(() => {
-    if (typeof window === 'undefined') return 'he'
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY)
-      return saved === 'en' ? 'en' : 'he'
-    } catch {
-      return 'he'
+function readInitialLang(): { lang: SiteLang; explicit: boolean } {
+  if (typeof window === 'undefined') return { lang: 'en', explicit: false }
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY)
+    if (saved === 'he' || saved === 'en') {
+      return { lang: saved, explicit: true }
     }
-  })
+    const isAIBrain = window.location.pathname.startsWith('/ai-brain')
+    return { lang: isAIBrain ? 'he' : 'en', explicit: false }
+  } catch {
+    return { lang: 'en', explicit: false }
+  }
+}
 
-  const setLang = (next: AIBrainLang) => {
+export function SiteLangProvider({ children }: { children: ReactNode }) {
+  const initial = readInitialLang()
+  const [lang, setLangState] = useState<SiteLang>(initial.lang)
+  const [hasExplicitChoice, setHasExplicitChoice] = useState<boolean>(initial.explicit)
+
+  const setLang = (next: SiteLang) => {
     setLangState(next)
+    setHasExplicitChoice(true)
     try {
       window.localStorage.setItem(STORAGE_KEY, next)
     } catch {
-      // ignore storage quota / privacy mode errors
+      // ignore storage errors
     }
   }
 
   const toggleLang = () => setLang(lang === 'he' ? 'en' : 'he')
 
   useEffect(() => {
-    // keep context value in sync across tabs if needed
     const handleStorage = (e: StorageEvent) => {
       if (e.key === STORAGE_KEY && (e.newValue === 'he' || e.newValue === 'en')) {
         setLangState(e.newValue)
+        setHasExplicitChoice(true)
       }
     }
     window.addEventListener('storage', handleStorage)
@@ -52,12 +66,25 @@ export function AIBrainLangProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <AIBrainLangContext.Provider value={{ lang, setLang, toggleLang, isEn: lang === 'en' }}>
+    <SiteLangContext.Provider
+      value={{
+        lang,
+        hasExplicitChoice,
+        setLang,
+        toggleLang,
+        isEn: lang === 'en',
+        isHe: lang === 'he',
+      }}
+    >
       {children}
-    </AIBrainLangContext.Provider>
+    </SiteLangContext.Provider>
   )
 }
 
-export function useAIBrainLang() {
-  return useContext(AIBrainLangContext)
+export function useSiteLang() {
+  return useContext(SiteLangContext)
 }
+
+// Backward-compatible aliases
+export const AIBrainLangProvider = SiteLangProvider
+export const useAIBrainLang = useSiteLang
