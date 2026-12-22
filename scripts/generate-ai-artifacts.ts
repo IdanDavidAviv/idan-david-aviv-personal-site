@@ -9,6 +9,7 @@ const publicDir = path.resolve(rootDir, 'public');
 const distDir = path.resolve(rootDir, 'dist');
 
 import { aiBrainContent } from '../src/data/aiBrainContent.ts';
+import { aiBrainContentEn } from '../src/data/aiBrainContentEn.ts';
 
 /**
  * Clean Markdown Artifacts Generator for AI Inference & LLM Standards (llms.txt)
@@ -41,7 +42,8 @@ Transforming humans from prompt-babysitters into sovereign directors supported b
 ## Full Knowledge Base
 For complete technical specifications, architectural layers, and curriculum details:
 - Full LLM Knowledge Base: /llms-full.txt
-- AI Brain Specification: /ai-brain.md
+- AI Brain Specification (Hebrew): /ai-brain.md
+- AI Brain Specification (English): /ai-brain-en.md
 - About & Experience: /about.md
 - Projects Overview: /projects.md
 
@@ -86,6 +88,44 @@ ${item.answer}`).join('\n\n')}
 ## ${conversion.cta}
 - שיחת אפיון (Calendly): ${conversion.calendlyUrl}
 - וואטסאפ ישיר: ${conversion.whatsappUrl} (${conversion.whatsappPhone})
+`;
+
+// 2b. Content for /ai-brain-en.md (Automatically generated from English SSOT: src/data/aiBrainContentEn.ts)
+const en = aiBrainContentEn;
+const aiBrainEnMdContent = `# ${en.hero.title} — ${en.hero.subtitle}
+> Architecture & Implementation: Idan David-Aviv | AI Systems Architect & Multi-Agent Engineer
+
+${en.hero.lead}
+
+## ${en.contrast.title}
+${en.contrast.lead}
+
+${en.contrast.pairs.map((pair, idx) => `### ${idx + 1}. ${pair.category}
+- **Before (Generic AI):** ${pair.before.title} (${pair.before.subtitle}) — ${pair.before.description}
+- **After (Business AI Brain):** ${pair.after.title} (${pair.after.subtitle}) — ${pair.after.description}`).join('\n\n')}
+
+## ${en.bento.headline.line1} ${en.bento.headline.line2}
+${en.bento.subtitle.line1} ${en.bento.subtitle.line2}
+
+${en.bento.cards.map((card, idx) => {
+  const entries = 'items' in card && Array.isArray(card.items)
+    ? card.items
+    : [...(card.analysisItems ?? []), ...(card.governanceItems ?? [])];
+  return `### ${idx + 1}. ${card.title} (${card.subtitle})
+${entries.map(item => `- **${item.title}:** ${item.desc}`).join('\n')}`;
+}).join('\n\n')}
+
+## ${en.stepper.title} — ${en.stepper.subtitle}
+${en.stepper.stations.map(st => `- **Step ${st.number} — ${st.tag}:** ${st.title} — ${st.description}`).join('\n')}
+
+## ${en.realityCheck.title} — ${en.realityCheck.highlight}
+${en.realityCheck.subtitle}
+
+${en.realityCheck.points.map(pt => `- **${pt.title}:** ${pt.description}`).join('\n')}
+
+## ${en.conversion.cta}
+- Discovery Call (Calendly): ${en.conversion.calendlyUrl}
+- WhatsApp Direct: ${en.conversion.whatsappUrl} (${en.conversion.whatsappPhone})
 `;
 
 // 3. Content for /about.md
@@ -157,6 +197,7 @@ export function generateAIArtifacts() {
     { filename: 'llms.txt', content: llmsTxtContent },
     { filename: 'llms-full.txt', content: llmsFullTxtContent },
     { filename: 'ai-brain.md', content: aiBrainMdContent },
+    { filename: 'ai-brain-en.md', content: aiBrainEnMdContent },
     { filename: 'about.md', content: aboutMdContent },
     { filename: 'projects.md', content: projectsMdContent },
   ];
