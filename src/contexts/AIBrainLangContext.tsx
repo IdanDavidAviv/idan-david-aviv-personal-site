@@ -81,10 +81,12 @@ export function SiteLangProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useSiteLang() {
   return useContext(SiteLangContext)
 }
 
 // Backward-compatible aliases
 export const AIBrainLangProvider = SiteLangProvider
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAIBrainLang = useSiteLang
