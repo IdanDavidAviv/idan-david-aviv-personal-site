@@ -20,77 +20,77 @@ import { useSiteLang } from '@/contexts/AIBrainLangContext'
 
 const PRODUCT_SCREENS_EN = [
     {
-        id: 'astrology',
-        label: 'Astrology',
-        title: 'Western Birth Chart Engine',
-        caption: 'High-precision planetary degrees, houses, and aspects computed live with Swiss Ephemeris.',
-        src: '/assets/srl/astrology_preview.png'
-    },
-    {
-        id: 'numerology',
-        label: 'Numerology',
-        title: 'Structured Numerology Analysis',
-        caption: 'Deterministic calculations turned into a clear, readable personal research interface.',
-        src: '/assets/srl/numerology_preview.png'
+        id: 'ai-chat',
+        label: 'AI Chat',
+        title: 'AI-Powered Chart Analysis Gate',
+        caption: 'Authenticated AI workspace where users ask natural-language questions grounded in their own calculated data.',
+        src: '/assets/srl/ai_chat_gate.png'
     },
     {
         id: 'shabtai',
-        label: 'Kabbalah',
-        title: 'Kabbalistic Name & Light Model',
-        caption: 'Complex traditional formulas translated into clean, interactive visual breakdowns.',
+        label: 'Shabtai Map',
+        title: 'Kabbalistic Shabtai Calculation Engine',
+        caption: 'Complex traditional formulas computed deterministically and rendered as a clean, interactive visual map.',
         src: '/assets/srl/shabtai_preview.png'
     },
     {
-        id: 'saved-maps',
-        label: 'Saved Maps',
-        title: 'Personal Research Database (RLS)',
-        caption: 'Authenticated user accounts storing saved profiles securely with database-level isolation.',
-        src: '/assets/srl/saved_maps_showcase.png'
+        id: 'name-simulator',
+        label: 'Name Simulator',
+        title: 'Interactive Name-Addition Simulator',
+        caption: 'Real-time what-if simulation engine computing structural shifts instantaneously as users explore options.',
+        src: '/assets/srl/name_simulator.png'
     },
     {
-        id: 'ai-chat',
-        label: 'AI Chat',
-        title: 'AI-Powered Chart Analysis Chat',
-        caption: 'Users ask questions in natural language and receive grounded insights powered by their own calculated charts.',
-        src: '/assets/srl/ai_chat_gate.png'
+        id: 'sky-state',
+        label: 'Live Sky State',
+        title: 'Real-Time Planetary Dashboard',
+        caption: 'High-precision live astronomical engine (Swiss Ephemeris) showing exact degrees, ingresses, and retrogrades.',
+        src: '/assets/srl/sky_state.png'
+    },
+    {
+        id: 'knowledge-graph',
+        label: 'Knowledge Graph',
+        title: 'Interactive 3D Celestial Network',
+        caption: 'Custom interactive node-link data visualization with live filtering across elements, signs, and relationships.',
+        src: '/assets/srl/knowledge_graph.png'
     }
 ]
 
 const PRODUCT_SCREENS_HE = [
     {
-        id: 'astrology',
-        label: 'אסטרולוגיה',
-        title: 'מנוע מפת לידה אסטרולוגית',
-        caption: 'חישוב מדויק בזמן אמת של מעלות, בתים והיבטים פלנטריים על בסיס Swiss Ephemeris.',
-        src: '/assets/srl/astrology_preview.png'
-    },
-    {
-        id: 'numerology',
-        label: 'נומרולוגיה',
-        title: 'ניתוח נומרולוגי מובנה',
-        caption: 'חישובים דטרמיניסטיים המתורגמים לממשק מחקר אישי נקי וברור.',
-        src: '/assets/srl/numerology_preview.png'
+        id: 'ai-chat',
+        label: 'צ\'אט AI',
+        title: 'שער צ\'אט ניתוח מפה בעזרת AI',
+        caption: 'סביבת AI מאומתת שבה משתמשים שואלים שאלות בשפה חופשית ומקבלים ניתוח מעוגן ישירות בנתונים שלהם.',
+        src: '/assets/srl/ai_chat_gate.png'
     },
     {
         id: 'shabtai',
-        label: 'קבלה',
-        title: 'מודל שם ומבנה קבלי',
-        caption: 'נוסחאות מסורתיות מורכבות המוצגות כפירוק ויזואלי אינטראקטיבי ונגיש.',
+        label: 'מפת שבתאי',
+        title: 'מנוע חישוב מפת שבתאי',
+        caption: 'נוסחאות קבליות מורכבות המחושבות בצורה דטרמיניסטית ומוצגות כמפה ויזואלית אינטראקטיבית ונקייה.',
         src: '/assets/srl/shabtai_preview.png'
     },
     {
-        id: 'saved-maps',
-        label: 'מפות שמורות',
-        title: 'מאגר מחקר אישי (RLS)',
-        caption: 'חשבונות משתמשים מאומתים השומרים פרופילים בצורה מאובטחת עם בידוד ברמת מסד הנתונים.',
-        src: '/assets/srl/saved_maps_showcase.png'
+        id: 'name-simulator',
+        label: 'סימולטור שמות',
+        title: 'סימולטור תוספת שם אינטראקטיבי',
+        caption: 'מנוע סימולציה בזמן אמת שמחשב וממחיש שינויים מבניים מיידית תוך כדי בחינת אפשרויות.',
+        src: '/assets/srl/name_simulator.png'
     },
     {
-        id: 'ai-chat',
-        label: 'צ\'אט AI',
-        title: 'צ\'אט ניתוח מפה בעזרת AI',
-        caption: 'משתמשים שואלים שאלות בשפה חופשית ומקבלים ניתוח מעוגן ישירות במפות ובנתונים שלהם.',
-        src: '/assets/srl/ai_chat_gate.png'
+        id: 'sky-state',
+        label: 'מצב השמיים',
+        title: 'דשבורד מצב שמיים בזמן אמת',
+        caption: 'מנוע אסטרונומי מדויק (Swiss Ephemeris) המציג מעלות מדויקות, מעברי מזל ונסיגות לפי מיקום וזמן.',
+        src: '/assets/srl/sky_state.png'
+    },
+    {
+        id: 'knowledge-graph',
+        label: 'רשת הקשרים',
+        title: 'רשת קשרים שמימיים אינטראקטיבית',
+        caption: 'ויזואליזציית נתונים תלת-ממדית מותאמת אישית עם סינון חי בין יסודות, מזלות וקשרים.',
+        src: '/assets/srl/knowledge_graph.png'
     }
 ]
 
