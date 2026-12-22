@@ -15,22 +15,22 @@ export default function AIBrainHero() {
     {
       id: 'openai',
       name: 'ChatGPT / OpenAI',
-      avatarUrl: 'https://unpkg.com/@lobehub/icons-static-avatar@latest/avatars/openai.webp',
+      avatarUrl: '/assets/ai-brain/agents/openai.webp',
     },
     {
       id: 'gemini',
       name: 'Google Gemini',
-      avatarUrl: 'https://unpkg.com/@lobehub/icons-static-avatar@latest/avatars/gemini.webp',
+      avatarUrl: '/assets/ai-brain/agents/gemini.webp',
     },
     {
       id: 'claude',
       name: 'Claude & Claude Code',
-      avatarUrl: 'https://unpkg.com/@lobehub/icons-static-avatar@latest/avatars/claude.webp',
+      avatarUrl: '/assets/ai-brain/agents/claude.webp',
     },
     {
       id: 'grok',
       name: 'xAI Grok',
-      avatarUrl: 'https://unpkg.com/@lobehub/icons-static-avatar@latest/avatars/grok.webp',
+      avatarUrl: '/assets/ai-brain/agents/grok.webp',
     },
   ]
 
